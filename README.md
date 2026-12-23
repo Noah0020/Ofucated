@@ -1,2 +1,2896 @@
--- This file was protected using Moonveil Obfuscator v1.4.5 | By Lynd | https://discord.gg/SRvRc2XF6s
-local Wa,Oa,Sd,oc,na,_c=type,getmetatable,bit32.bxor,pairs local Yd=(select)local Vb=(function(...)return{[1]={...},[2]=Yd('#',...)}end)local Zc=((function()local function Ic(Hb,qc,pb)if qc>pb then return end return Hb[qc],Ic(Hb,qc+1,pb)end return Ic end)())local Qc,sa=(string.gsub),(string.char)local dd=(function(y)y=Qc(y,'[^ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=]','')return(y:gsub('.',function(Da)if(Da=='=')then return''end local C,Kd='',(('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'):find(Da)-1)for vd=6,1,-1 do C=C..(Kd%2^vd-Kd%2^(vd-1)>0 and'1'or'0')end return C end):gsub('%d%d%d?%d?%d?%d?%d?%d?',function(qa)if(#qa~=8)then return''end local l_=0 for wd=1,8 do l_=l_+(qa:sub(wd,wd)=='1'and 2^(8-wd)or 0)end return sa(l_)end))end)local zb,fd,Sb,T,Eb,Yb,La,D=string.unpack,string.sub,string.byte,bit32 .lshift,bit32 .rshift,bit32 .band,table.concat,{}local td=(function(gc)local G=D[gc]if G then return G end local za,lc,nd,g,rc=T(1,11),T(1,5),1,{},''while nd<=#gc do local ld=Sb(gc,nd);nd=nd+1 for gd=1,8 do local mc=nil if Yb(ld,1)~=0 then if nd<=#gc then mc=fd(gc,nd,nd);nd=nd+1 end else if nd+1<=#gc then local Ta=zb('>I2',gc,nd);nd=nd+2 local xa,lb=#rc-Eb(Ta,5),Yb(Ta,(lc-1))+3;mc=fd(rc,xa,xa+lb-1)end end ld=Eb(ld,1)if mc then g[#g+1]=mc;rc=fd(rc..mc,-za)end end end local Hc=La(g);D[gc]=Hc return Hc end)local j,r_,zd,Ib,Fb,xc,ta,tc,jc,tb,Ud,Va,va,Dd,Nc,ra=string.unpack,string.byte,table.move,table.create,table.concat,table.clear,setmetatable,getfenv,bit32 .bor,bit32 .bxor,bit32 .band,bit32 .btest,bit32 .rshift,bit32 .lshift,bit32 .extract,{[54828]={},[27783]={},[10861]={{1,8,false},{5,7,true},{5,7,false},{10,6,true},{6,0,true},{6,9,false},{10,6,false},{5,5,false},{5,1,true},{6,7,false},{5,7,false},{6,9,true},{5,7,false},{3,2,false},{5,7,false},{5,0,false},{6,6,false},{5,2,false},{10,2,false},{6,3,true},{3,9,false},{2,7,false},{2,8,false},{5,10,false},{2,7,false},{10,2,false},{3,6,false},{10,6,false},{10,5,false},{10,0,false},{3,9,false},{6,7,false},{1,5,false},{1,1,false},{2,9,false},{6,10,false},{1,7,false},{1,10,false},{3,7,true},{6,4,false},{3,6,true},{5,9,false},{2,4,false},{1,9,true},{1,4,false},{6,1,false},{1,7,false},{2,1,false},{5,7,false},{2,1,false},{5,7,false},{10,3,true},{1,3,false},{2,8,true},{1,1,false},{2,0,false},{5,1,true},{10,8,false},{2,10,true},{3,2,true},{3,2,true},{2,6,true},{10,1,true},{2,7,false},{2,0,true},{3,6,false},{5,7,true},{2,5,false},{3,3,true},{3,1,false},{10,4,false},{3,10,false},{1,4,false},{5,1,true},{2,7,false},{1,5,true},{1,9,false},{5,1,true},{5,7,false},{3,2,false},{2,8,false},{5,7,false},{5,2,false},{10,5,false},{5,7,false},{6,0,false},{2,7,false},{5,3,false},{5,4,false},{2,8,false},{10,4,false},{5,7,false},{2,5,false},{5,0,true},{5,2,false},{2,4,false},{5,6,false},{2,0,false},{1,6,false},{10,8,false},{2,9,false},{3,2,false},{5,2,false},{10,5,true},{10,9,false},{6,3,false},{1,3,false},{5,0,true},{3,3,false},{6,2,false},{5,7,false},{5,10,false},{1,6,false},{2,7,false},{5,7,false},{2,1,false},{6,3,false},{6,4,true},{5,4,false},{10,5,true},{2,2,true},{3,10,false},{5,2,false},{2,3,true},{6,1,false},{5,2,false},{5,7,false},{1,3,false},{5,7,false},{2,7,true},{2,6,false},{2,8,true},{6,10,false},{1,6,true},{2,1,false},{6,1,false},{5,0,false},{2,9,false},{2,9,true},{5,7,true},{3,10,false},{2,7,true},{1,9,false},{5,9,false},{5,2,false},{6,2,true},{1,4,false},{5,2,false},{1,4,false},{5,5,true},{6,5,false},{10,2,false},{10,10,false},{10,2,false},{5,7,false},{3,8,false},{5,1,false},{2,7,false},{5,1,false},{2,7,true},{3,7,false},{5,4,false},{2,5,false},{5,7,false},{1,8,true},{2,6,false},{2,5,false},{5,8,true},{3,6,false},{2,7,false},{1,4,false},{3,3,false},{1,7,true},{3,1,false},{5,8,false},{2,7,false},{5,0,false},{5,4,false},{10,8,true},{5,7,false},{5,5,false},{5,7,false},{2,8,false},{3,5,false},{1,4,false},{5,2,true},{6,9,false},{10,6,false},{5,0,false},{6,4,false},{5,1,false},{6,1,false},{1,1,false},{5,8,false},{2,4,true},{2,5,false},{5,7,false},{10,8,true},{2,6,false},{1,3,false},{5,7,false},{2,4,false},{2,10,false},{2,4,false},{5,7,false},{5,4,false},{5,10,false},{2,6,true},{5,7,false},{1,6,true},{3,9,false},{6,10,false},{2,7,true},{5,6,false},{2,6,false},{3,4,false},{5,7,false},{10,4,false},{6,1,false},{10,10,true},{3,8,false},{6,2,false},{2,8,true},{2,2,false},{10,5,false},{3,5,true},{5,7,false},{6,3,true},{10,2,false},{3,4,true},{3,0,false},{2,10,true},{6,0,true},{3,2,false},{1,10,false},{2,7,false},{5,7,false},{2,7,true},{1,4,false},{6,2,false},{3,4,false},{1,2,false},{10,0,false},{6,9,false},{3,6,true},{2,5,false},{5,1,true},{2,8,false},{6,5,true},{5,4,false},{2,7,true},{5,7,false},{10,5,false},{2,7,false},{10,2,false},{6,1,false}}}local Ea=(function(Nd)local ub=ra[54828][Nd]if ub then return ub end local xd=1 local function eb()local Kc,i_,yc,yd,bd,zc,hb,sb,V,Wb,Xa,L,M,ma,Od,n_,cd,W,kc,o_,_d,ad,Zd,Ad,ec,Uc,Gd,vc,Yc,Gb,Td,Wc,pc,Qd,Ia,gb,la,x,kd,h,Ld,pd,Vd,ea,c,A,db;Ad,Uc={},function(Bb,Jd,Qa)Ad[Bb]=Sd(Qa,53712)-Sd(Jd,34641)return Ad[Bb]end;L=Ad[-11959]or Uc(-11959,58460,10095)while L~=65266 do if L<=28100 then if L<=15763 then if L>=9204 then if L<12779 then if L<=9797 then if L<=9708 then if L<=9204 then if Ud(Wb,128)==0 then L=43628 continue else L=Ad[-21812]or Uc(-21812,384,118176)continue end elseif Ud(Wb,128)==0 then L=Ad[19742]or Uc(19742,33143,24170)continue else L=Ad[27943]or Uc(27943,20182,92136)continue end elseif L<=9766 then hb=tb(Wc,1522859114);L=Ad[21814]or Uc(21814,29078,121720)else db=tb(j('B',Nd,xd+2),183);L=Ad[26875]or Uc(26875,15180,95627)end elseif L>12156 then if L<=12176 then Ld[35246]=Ud(Ld[27527],65535);L=Ad[-28725]or Uc(-28725,62994,14461)else Zd=j('<d',Nd,xd);L=57869 end elseif L>=12156 then if x>=32768 then L=Ad[-16771]or Uc(-16771,5750,102234)continue end L=Ad[17276]or Uc(17276,1657,111757)else Kc=Ib(la);L=Ad[19741]or Uc(19741,12548,88289)end elseif L>15126 then if L>=15763 then Ld[35246]=(Nc(zc,0,1)==1);L=Ad[27057]or Uc(27057,43815,30000)elseif L<=15154 then Yc=ad if gb~=gb then L=Ad[1985]or Uc(1985,38527,9892)else L=Ad[-25117]or Uc(-25117,1804,124638)end else Wc=jc(Wc,Dd(Ud(Wb,127),vc));L=Ad[-27233]or Uc(-27233,29985,80809)end elseif L<15074 then if L>12779 then Od,L=Gb[_d+1],Ad[-9528]or Uc(-9528,3363,103199)else L,Gd=Ad[29921]or Uc(29921,14203,118603),Ld[27527]end elseif L>15074 then n_[kd]=Zd;L=Ad[-14158]or Uc(-14158,41053,114692)else L,Zd=Ad[20181]or Uc(20181,30380,124786),nil end elseif L<=6092 then if L<=3380 then if L>1822 then if L>2895 then Td,L=Td-16777216,Ad[-15440]or Uc(-15440,47105,21680)else Zd,L=(tb(j('B',Nd,xd-1),183)~=0),15126 end elseif L<=268 then Zd,L={},Ad[21136]or Uc(21136,33678,60965)else vc,Wc,L=0,0,6106 end elseif L<=5089 then if L>3396 then Qd=Ib(hb);A,L,gb,ad=1,Ad[30742]or Uc(30742,50146,44597),hb,1 else L,W=16039,{[30317]=c,[28957]=nil,[58134]=V,[35246]=nil,[33476]=_d,[53935]=pc,[11456]=0,[27659]=0,[11113]=0,[5324]=0,[7629]=false,[55798]=0,[37422]=0,[27527]=0,[1082]=nil}end elseif L<6092 then L,vc=Ad[-13065]or Uc(-13065,64842,16040),vc+7 else Ld[28957]=n_[Ud(va(Gd,10),1023)+1];L=Ad[27818]or Uc(27818,29637,93021)end elseif L<=6784 then if L<=6377 then if L>6106 then W[27527]=tb(j('<I4',Nd,xd),712367025);L=Ad[9996]or Uc(9996,52082,48089)else xd,L=xd+1,Ad[-5748]or Uc(-5748,27186,82878)end elseif L<=6583 then Zd=tb(Wc,1522859114);L=Ad[4891]or Uc(4891,40637,34002)else Ld[35246]=n_[Ld[27527]+1];L=Ad[-21224]or Uc(-21224,52370,5629)end elseif L<8581 then if L<=7654 then L,xd=Ad[-21044]or Uc(-21044,61597,26472),xd+4 else Kc[M]=W;L=Ad[-12235]or Uc(-12235,31213,114000)end elseif L>8581 then vc,L=vc+7,51220 else Wb=tb(j('B',Nd,xd-1),183);L=26733 end elseif L>=21181 then if L>25941 then if L<=27883 then if L>27039 then if L<=27843 then vc,L,Wc=0,Ad[-22581]or Uc(-22581,20994,92255),0 else W[5324]=Ud(va(V,8),255);L=Ad[15646]or Uc(15646,43549,43913)end elseif L<27039 then Wc=jc(Wc,Dd(Ud(Wb,127),vc));L=Ad[12777]or Uc(12777,50196,868)else L,xd=Ad[-14814]or Uc(-14814,21907,112796),xd+1 end elseif L<=28089 then if L<=28009 then if ea then L=Ad[-15464]or Uc(-15464,41576,61426)continue end L=Ad[-1853]or Uc(-1853,20827,129303)else W[5324]=Ud(va(V,8),255);L=Ad[11246]or Uc(11246,60337,8120)end else L,M=Ad[23671]or Uc(23671,37491,21339),M+1 end elseif L>23113 then if L>23616 then if L<25941 then x=va(V,16);L=Ad[-23229]or Uc(-23229,65236,30929)else Ld[35246]=n_[Ld[5324]+1];L=Ad[-6130]or Uc(-6130,20400,102555)end elseif L>23131 then n_=Ib(yd);Ia,i_,pd,L=1,yd,1,Ad[16861]or Uc(16861,13372,109926)else Wc=jc(Wc,Dd(Ud(Wb,127),vc));L=Ad[-5626]or Uc(-5626,47258,23439)end elseif L<=22224 then if L>=22224 then Wc,vc,L=0,0,Ad[25000]or Uc(25000,61737,111353)elseif M<=la then L=Ad[-17855]or Uc(-17855,40579,115805)continue else L=16075 continue end elseif L>=23113 then Td=va(V,8);L=Ad[1728]or Uc(1728,36548,6770)elseif(pd>=0 and Ia>i_)or((pd<0 or pd~=pd)and Ia<i_)then L=Ad[5111]or Uc(5111,64295,107740)else L=Ad[31484]or Uc(31484,22333,125915)end elseif L<=18439 then if L>16813 then if L>17573 then if L<=17936 then W[27659]=Td;L=Ad[-18106]or Uc(-18106,49330,46639)else L,Ld=Ad[25513]or Uc(25513,15252,102290),Kc[h]end elseif L>=17573 then if o_==4 then L=Ad[-20928]or Uc(-20928,41872,64015)continue elseif o_==2 then L=Ad[14494]or Uc(14494,39577,20145)continue elseif o_==0 then L=Ad[26685]or Uc(26685,27347,117930)continue elseif o_==3 then L=Ad[-30753]or Uc(-30753,60711,129355)continue elseif o_==5 then L=Ad[28065]or Uc(28065,45933,43478)continue elseif o_==1 then L=Ad[-14963]or Uc(-14963,46965,57568)continue end L=Ad[-18994]or Uc(-18994,60028,31123)else Wc,vc,L=0,0,Ad[15139]or Uc(15139,61593,105979)end elseif L>16075 then if L>16108 then Ld[55798]=ec;L=54242 else Kc[M]={};L=Ad[789]or Uc(789,15483,121022)end elseif L>16039 then L,vc,Wc=Ad[-24771]or Uc(-24771,28330,110154),0,0 else if c==5 then L=Ad[-1698]or Uc(-1698,3008,10412)continue elseif c==2 then L=Ad[6339]or Uc(6339,34891,44291)continue elseif c==6 then L=23113 continue end L=Ad[-26590]or Uc(-26590,42903,37170)end elseif L>19092 then if L<20036 then if L>=19725 then W[11113]=Ud(va(V,16),255);L=Ad[16783]or Uc(16783,34516,1388)else Wb=tb(j('B',Nd,xd-1),183);L=Ad[-6715]or Uc(-6715,11713,117388)end elseif L<=20036 then L,M=Ad[13594]or Uc(13594,37075,48111),M+1 else L,zc=Ad[8224]or Uc(8224,7312,102228),Ld[27527]end elseif L<=18806 then if L<=18545 then if ec>=2 then L=Ad[31525]or Uc(31525,49838,35867)continue end L=Ad[17044]or Uc(17044,46276,10334)else L,xd=Ad[2090]or Uc(2090,41220,45243),xd+Xa end elseif L>=19092 then L,vc=Ad[-26739]or Uc(-26739,13113,127517),vc+7 else sb=tb(j('B',Nd,xd),183);L=Ad[-24832]or Uc(-24832,54568,122164)end elseif L>49859 then if L>58382 then if L>60593 then if L>63497 then if L<65108 then if L<64443 then Vd,ma,yc,L=1,1,la,Ad[30326]or Uc(30326,45765,116148)else V=tb(j('<I4',Nd,xd),712367025);L=29790 end else L,kc=Ad[28582]or Uc(28582,23117,113080),Ld[27527]end elseif L>63229 then if L>63295 then L,vc=Ad[-4397]or Uc(-4397,32940,64033),vc+7 else Zd,L='',Ad[-18988]or Uc(-18988,50577,44038)end elseif L>62749 then Ld[35246]=n_[Ld[37422]+1];L=Ad[31374]or Uc(31374,25134,101433)else Wb=tb(j('B',Nd,xd-1),183);L=15667 end elseif L>59454 then if L>=60330 then if L>=60593 then xd,L=xd+1,Ad[-3798]or Uc(-3798,38984,37198)else Xa=tb(Wc,1522859114);L=Ad[4835]or Uc(4835,10408,129119)end elseif L>59836 then Ia=Ia+pd;kd=Ia if Ia~=Ia then L=Ad[7296]or Uc(7296,57423,101988)else L=Ad[5122]or Uc(5122,49392,28978)end else Ld[35246]=n_[Ud(kc,16777215)+1];L=Ad[11143]or Uc(11143,16432,126491)end elseif L<=58428 then if L>58421 then L,xd=Ad[-29167]or Uc(-29167,40135,46926),xd+1 else W[11456]=x;L=Ad[30438]or Uc(30438,35026,65103)end elseif L<=58950 then return{[62759]=Kc,[42803]=db,[10651]=sb,[39295]=bd,[25244]='',[29415]=Qd}else xd,L=xd+3,Ad[-10866]or Uc(-10866,55002,31115)end elseif L<=53980 then if L<=51529 then if L>50892 then if L<=51220 then if Ud(Wb,128)==0 then L=Ad[32692]or Uc(32692,39830,59310)continue else L=Ad[1912]or Uc(1912,16866,3933)continue end else kd=Ia if i_~=i_ then L=Ad[-12431]or Uc(-12431,37783,121996)else L=22849 end end elseif L<50892 then if ec>=3 then L=Ad[22312]or Uc(22312,17163,103751)continue end L=Ad[21922]or Uc(21922,37562,24453)else _d=Ud(V,255);L=14814 end elseif L<52579 then if L<52306 then Wc=jc(Wc,Dd(Ud(Wb,127),vc));L=Ad[-22195]or Uc(-22195,16012,3278)else Ld[35246]=n_[Ud(Ld[11456],65535)+1];L=30826 end elseif L>=53980 then M,L=1,Ad[-31302]or Uc(-31302,58727,25891)else L,x=Ad[-5759]or Uc(-5759,9635,87799),x-65536 end elseif L<57040 then if L<=54242 then if L<54242 then W[37422]=Ud(va(V,24),255);L=8220 else Ld[35246]=n_[Ud(va(Gd,20),1023)+1];L=Ad[-27667]or Uc(-27667,44789,41925)end elseif L<=54371 then L,xd=44715,xd+1 else Qd[Yc]=eb();L=Ad[-20480]or Uc(-20480,27479,82965)end elseif L>57869 then Ld[35246]=n_[Ld[11113]+1];L=Ad[483]or Uc(483,32104,107379)elseif L<=57040 then h=Vd if yc~=yc then L=Ad[-32556]or Uc(-32556,20144,124788)else L=Ad[-14681]or Uc(-14681,19534,108907)end else xd,L=xd+8,Ad[23900]or Uc(23900,1224,28543)end elseif L<=38538 then if L<=32829 then if L<=29790 then if L>28517 then if L<=28876 then Wc=jc(Wc,Dd(Ud(Wb,127),vc));L=Ad[-14173]or Uc(-14173,60088,21942)else L,xd=Ad[15633]or Uc(15633,43254,10147),xd+4 end elseif L>=28517 then if Ud(Wb,128)==0 then L=Ad[-20133]or Uc(-20133,3939,107020)continue else L=Ad[-20558]or Uc(-20558,43012,119400)continue end else ec=va(Gd,30);L=Ad[26435]or Uc(26435,53765,18129)end elseif L>=31126 then if L>=32829 then Ld[1082]=n_[Ud(Gd,1023)+1];L=Ad[-9682]or Uc(-9682,9047,118176)elseif Xa==0 then L=63295 continue else L=39684 continue end elseif L>=30826 then Vd=Vd+ma;h=Vd if Vd~=Vd then L=Ad[-5914]or Uc(-5914,46960,19764)else L=Ad[24734]or Uc(24734,45998,13131)end elseif Ud(Wb,128)==0 then L=Ad[-23606]or Uc(-23606,47485,46466)continue else L=58428 continue end elseif L>35660 then if L<38303 then if L>=37810 then Gb,Wc,vc,Wb=ra[10861],0,0,0;L=18912 else L,vc=Ad[28567]or Uc(28567,63486,18251),vc+7 end elseif L<=38303 then xd,L=xd+1,Ad[21379]or Uc(21379,49798,125732)else o_=tb(j('B',Nd,xd-1),183);L=15074 end elseif L>=35220 then if L<=35220 then la=tb(Wc,1522859114);L=11418 else Ld[7629]=(Nc(kc,31,1)==1);L=Ad[21282]or Uc(21282,12566,94675)end elseif L>33177 then if cd~=nil then L=Ad[-12599]or Uc(-12599,55805,117951)continue end L=Ad[2140]or Uc(2140,23075,99340)else Zd,L=nil,Ad[-29766]or Uc(-29766,410,4145)end elseif L>=46769 then if L<=48677 then if L<=47197 then if L>46769 then ea,c,L,pc=Od[3],Od[1],3396,Od[2]elseif(A>=0 and ad>gb)or((A<0 or A~=A)and ad<gb)then L=Ad[-406]or Uc(-406,39509,119450)else L=Ad[26218]or Uc(26218,20502,97683)end elseif L>47723 then xd,L=xd+1,Ad[1086]or Uc(1086,59490,43858)else bd=tb(j('B',Nd,xd+1),183);L=Ad[29380]or Uc(29380,54834,42616)end elseif L<=49677 then if L>=49677 then if Td>=8388608 then L=Ad[20006]or Uc(20006,57653,41544)continue end L=Ad[12248]or Uc(12248,1359,6654)else if cd==2 then L=Ad[21260]or Uc(21260,9679,120355)continue elseif cd==4 then L=Ad[-10285]or Uc(-10285,13687,83940)continue elseif cd==0 then L=Ad[10909]or Uc(10909,1006,109164)continue elseif cd==5 then L=52306 continue elseif cd==3 then L=44417 continue elseif cd==1 then L=Ad[21019]or Uc(21019,14050,7651)continue elseif cd==10 then L=Ad[15241]or Uc(15241,20321,11211)continue elseif cd==8 then L=Ad[-14936]or Uc(-14936,37352,47237)continue elseif cd==6 then L=Ad[10618]or Uc(10618,35991,121802)continue elseif cd==9 then L=Ad[32197]or Uc(32197,53872,21857)continue end L=Ad[6564]or Uc(6564,36813,20694)end else Ld[7629]=(Nc(zc,31,1)==1);L=Ad[11347]or Uc(11347,16928,119508)end elseif L<43628 then if L>41341 then if L<43455 then Wb=tb(j('B',Nd,xd-1),183);L=Ad[-24972]or Uc(-24972,488,98776)else ad=ad+A;Yc=ad if ad~=ad then L=Ad[-26822]or Uc(-26822,23914,69969)else L=Ad[-24065]or Uc(-24065,9781,100805)end end elseif L>39684 then cd,L=Ld[53935],Ad[-338]or Uc(-338,14038,124947)else Zd=j('c'..Xa,Nd,xd);L=Ad[-21667]or Uc(-21667,47067,43984)end elseif L>44417 then if L<=44444 then if(ma>=0 and Vd>yc)or((ma<0 or ma~=ma)and Vd<yc)then L=Ad[-8505]or Uc(-8505,37398,21466)else L=Ad[16855]or Uc(16855,40655,45173)end else Wb=tb(j('B',Nd,xd-1),183);L=Ad[-20544]or Uc(-20544,7785,8771)end elseif L>=44417 then Ld[35246]=n_[Ld[27659]+1];L=Ad[-10879]or Uc(-10879,9399,118144)else yd=tb(Wc,1522859114);L=Ad[6511]or Uc(6511,48484,18341)end end end local b_=eb();ra[54828][Nd]=b_ return b_ end)local Nb=(function(Xc,Wd)local Ub,w_,Ab=Ea(Xc),tc(),ta({},{__mode='k'})local function Gc(bc,Fd)local R,id,ud,t_,Dc,rd=bc[62759],bc[29415],bc[10651],bc[39295],function(...)return{...},Yd('#',...)end;rd=function(Lc)return Lc end local function Ka(Xb,jb)local Db,ab,jd,Vc,Ya,Rb,Tc,Aa,Jb,Cb,P,ba,md,ha,Mb,I,X,ed,Ca,Pc,ic,Md,Sa,ka,Y,be,ac,H,Cd,z,cb,m,Pa,a_,Rd,ae,aa,U,Pd,rb,Bd,cc,Pb,E,Ed,Ob,Ac,uc,qb,hc,fb,Mc,oa,Qb,d_,xb,hd,ga,Ga,Sc,S,O,kb,Cc,sc,F,Fa,fc,Ua,nc,Fc,ua,J,pa,e_,f_,v,ya,ce,Lb,yb,Ma,Zb,Tb,ca,vb,Ec,dc,qd,Ra,mb,Bc,ja,Ba,wb,Jc,Rc,_a,nb,Na,od,wc,Kb,K,bb,N,wa,Hd,B,ia;Pc,Vc={},function(da,Id,Ha)Pc[Id]=Sd(Ha,57848)-Sd(da,22445)return Pc[Id]end;Pd=Pc[-24167]or Vc(43168,-24167,106749)while Pd~=10337 do if Pd<34323 then if Pd>17807 then if Pd>24755 then if Pd<29259 then if Pd>26983 then if Pd>27792 then if Pd>=28822 then if Pd>28822 then Pd,Cd=Pc[-19644]or Vc(64545,-19644,130681),Cd-1 else z=Vb(Xb[wb](Zc(Xb,wb+1,wb+Hd)));Pd=Pc[-16110]or Vc(45040,-16110,114238)end elseif Pd<=28097 then if Pd<=27857 then wa,Pd=nb[42803],Pc[26029]or Vc(47824,26029,81658)else ab,Pd,B=cc[37422],Pc[-14116]or Vc(37543,-14116,9836),cc[5324]end else return Zc(Xb,nc,nc+Db-1)end elseif Pd>27600 then if Pd>27684 then Cd,Pd=Cd+1,Pc[32268]or Vc(6906,32268,10609)else F,Pd=F[cc[28957]],Pc[-8764]or Vc(645,-8764,126117)end elseif Pd>27570 then pa,_a,ja=oc(pa);Pd=Pc[22837]or Vc(35053,22837,117975)elseif Pd<=27452 then if a_>125 then Pd=24755 continue else Pd=40455 continue end else qd,d_,O=ga if Wa(qd)~='function'then Pd=Pc[9972]or Vc(42901,9972,115656)continue end Pd=Pc[-23737]or Vc(46161,-23737,112555)end elseif Pd<25822 then if Pd>=25166 then if Pd>=25802 then R[Cd]={[5324]=tb(cc[5324],186),[33476]=196,[37422]=0,[11113]=tb(cc[11113],144)};Pd=Pc[-21229]or Vc(24410,-21229,26065)else Pd,vb=Pc[24737]or Vc(58556,24737,12354),jb[62499]end elseif Pd>25036 then Xb[cc[37422]]=#Xb[cc[11113]];Pd=Pc[15337]or Vc(33757,15337,110170)elseif Pd<25036 then Lb,Mb=Jb(hd,ua);ua=Lb if Lb==nil then Pd=Pc[1001]or Vc(64650,1001,128801)continue else Pd=Pc[10759]or Vc(17297,10759,14577)continue end else Pd,Cd=Pc[-7772]or Vc(29487,-7772,52379),Cd-1 end elseif Pd<=26021 then if Pd<=25884 then if Pd>25822 then Fc,Pd=Fc..Xb[uc],Pc[-29388]or Vc(58347,-29388,113250)elseif Xb[cc[5324]]<=Xb[cc[27527]]then Pd=Pc[17389]or Vc(40928,17389,3608)continue else Pd=Pc[4516]or Vc(31116,4516,33110)continue end else md,qb,fb,Pd=1,1,wa,Pc[-3472]or Vc(583,-3472,130012)end elseif Pd<=26473 then hc,Ec,Pd=z[1],z[2],Pc[25925]or Vc(9368,25925,99560)else Pd,ia=Pc[-23382]or Vc(14027,-23382,7479),Xb[cc[5324]]end elseif Pd<=30492 then if Pd>=29797 then if Pd>=30074 then if Pd<=30074 then pa,_a,ja=kb.__iter(pa);Pd=Pc[-4178]or Vc(35971,-4178,116965)else if not mb then Pd=Pc[-8097]or Vc(10755,-8097,99099)continue end Pd=Pc[1820]or Vc(1569,1820,33061)end elseif Pd>=29964 then if a_>181 then Pd=Pc[29752]or Vc(14068,29752,24371)continue elseif a_>179 then Pd=Pc[-8731]or Vc(37835,-8731,119775)continue else Pd=Pc[-2159]or Vc(25224,-2159,124892)continue end elseif Pd>=29852 then R[Cd]={[37422]=0,[11113]=tb(cc[11113],7),[33476]=10,[5324]=tb(cc[5324],166)};Pd=Pc[-592]or Vc(60745,-592,120814)elseif a_>102 then Pd=Pc[25817]or Vc(60601,25817,104555)continue elseif a_>84 then Pd=Pc[16879]or Vc(16359,16879,23846)continue elseif a_>78 then Pd=Pc[2950]or Vc(62970,2950,18684)continue elseif a_>=78 then Pd=Pc[-16654]or Vc(29363,-16654,32390)continue else Pd=Pc[-30799]or Vc(64856,-30799,98761)continue end elseif Pd>=29685 then if Pd>29685 then Cd,Pd=Cd-1,Pc[16023]or Vc(35307,16023,86268)else R[Cd]={[5324]=tb(cc[5324],236),[11113]=tb(cc[11113],12),[37422]=0,[33476]=10};Pd=31538 end elseif Pd<=29271 then if Pd>29259 then Fa,X=qd(d_,O);O=Fa if Fa==nil then Pd=Pc[13531]or Vc(48352,13531,97654)continue else Pd=36602 continue end elseif a_>=63 then Pd=Pc[-30158]or Vc(13301,-30158,34110)continue elseif a_<58 then Pd=Pc[-28216]or Vc(55286,-28216,32147)continue elseif a_>58 then Pd=Pc[-6302]or Vc(25331,-6302,115816)continue else Pd=Pc[6379]or Vc(15758,6379,112519)continue end else Cd,Pd=Cd-1,Pc[-26341]or Vc(10324,-26341,110476)end elseif Pd>31403 then if Pd>=33836 then if Pd>=34196 then Xb[cc[37422]]=Xb[cc[5324]][Xb[cc[11113]]];Pd=Pc[20362]or Vc(38247,20362,121860)else Pd,Cd=Pc[32250]or Vc(57201,32250,124406),Cd+cc[11456]end elseif Pd>32418 then aa,Pd=cc[5324],Pc[-19411]or Vc(26310,-19411,43590)elseif Pd>=32418 then Xb[cc[5324]][cc[35246]]=Xb[cc[11113]];Pd=Pc[-30383]or Vc(17245,-30383,29146)else cc,Pd=R[Cd],Pc[12416]or Vc(34450,12416,4068)end elseif Pd<=31060 then if Pd<31060 then if Pd>=30623 then Xb[cc[37422]]=cc[11113]==1;Pd=Pc[19066]or Vc(47124,19066,85601)else Cd,Pd=Cd-1,Pc[-22797]or Vc(9253,-22797,2524)end else Pd,Cd=Pc[22987]or Vc(46694,22987,113925),Cd+1 end elseif Pd<=31328 then if cc[37422]==211 then Pd=Pc[-327]or Vc(46401,-327,123824)continue elseif cc[37422]==222 then Pd=Pc[29757]or Vc(15025,29757,123521)continue elseif cc[37422]==161 then Pd=44734 continue elseif cc[37422]==191 then Pd=44216 continue else Pd=Pc[-2427]or Vc(8368,-2427,6300)continue end else Pd,Cd=Pc[-16733]or Vc(26601,-16733,19086),Cd+cc[11456]end elseif Pd>21444 then if Pd>23372 then if Pd<24239 then if Pd>=23880 then if Pd>23880 then if a_<=195 then Pd=Pc[5313]or Vc(12677,5313,109458)continue elseif cc[37422]==123 then Pd=Pc[-19383]or Vc(8570,-19383,14683)continue elseif cc[37422]==76 then Pd=36011 continue elseif cc[37422]==77 then Pd=Pc[-9387]or Vc(51098,-9387,123182)continue elseif cc[37422]==225 then Pd=Pc[-24333]or Vc(8930,-24333,124340)continue else Pd=Pc[-15831]or Vc(24856,-15831,42171)continue end else if Md>=aa then Pd=Pc[28600]or Vc(350,28600,27462)continue end Pd=Pc[10287]or Vc(57377,10287,13228)end elseif Pd>23496 then Qb,Pd=R[Cd],19206 elseif Pd<23496 then Ed[1]=2;Pd=Pc[7091]or Vc(21010,7091,44647)else ba[1082]=Rb(ba[1082],cc[1082]);Pd=Pc[-25623]or Vc(38926,-25623,126223)end elseif Pd<=24372 then if Pd>24242 then bb=Ib(Ga);Pd=Pc[-20748]or Vc(31786,-20748,43608)elseif Pd<=24239 then R[Cd]={[33476]=10,[37422]=0,[11113]=tb(cc[11113],233),[5324]=tb(cc[5324],202)};Pd=Pc[-18760]or Vc(29336,-18760,16799)else Pa[2]=Pa[3][Pa[1]];Pa[3]=Pa;Pa[1]=2;Ma[ha]=nil;Pd=Pc[23893]or Vc(63535,23893,7305)end elseif Pd>24387 then if cc[37422]==198 then Pd=Pc[-12154]or Vc(56991,-12154,126653)continue elseif cc[37422]==104 then Pd=Pc[-20365]or Vc(55098,-20365,6638)continue elseif cc[37422]==20 then Pd=Pc[-6282]or Vc(19148,-6282,48608)continue elseif cc[37422]==54 then Pd=Pc[4324]or Vc(38415,4324,9459)continue else Pd=Pc[22423]or Vc(42026,22423,83711)continue end else Pd,ed=Pc[-3663]or Vc(54794,-3663,13348),wb+Ec-1 end elseif Pd<22624 then if Pd>21652 then if Pd<22223 then if a_<=24 then Pd=Pc[16941]or Vc(56213,16941,106119)continue else Pd=Pc[-3512]or Vc(16186,-3512,114901)continue end elseif fc==0 then Pd=Pc[-1762]or Vc(3781,-1762,7022)continue elseif fc==1 then Pd=Pc[27307]or Vc(62103,27307,38)continue else Pd=Pc[17033]or Vc(14152,17033,26384)continue end elseif Pd>=21652 then if a_>=94 then Pd=Pc[-20794]or Vc(22031,-20794,46291)continue elseif a_<92 then Pd=46368 continue else Pd=Pc[-2938]or Vc(53071,-2938,107474)continue end elseif Pd<=21557 then zd(hc,1,Ec,wb,Xb);Pd=Pc[-26429]or Vc(4946,-26429,8649)else Xb[cc[5324]]=-Xb[cc[11113]];Pd=31538 end elseif Pd>23146 then if Pd>23173 then R[Cd]={[37422]=0,[11113]=tb(cc[11113],125),[33476]=10,[5324]=tb(cc[5324],50)};Pd=Pc[10861]or Vc(22235,10861,40272)else md=md+qb;Ob=md if md~=md then Pd=Pc[-31069]or Vc(37687,-31069,122420)else Pd=Pc[31959]or Vc(12495,31959,127362)end end elseif Pd>23120 then Xb[cc[11113]]=Xb[cc[5324]][cc[35246]];Pd=31538 elseif Pd<=22624 then if H==0 then Pd=18388 continue elseif H==1 then Pd=3947 continue else Pd=12307 continue end else Jb,hd,ua=oc(Jb);Pd=Pc[18528]or Vc(34392,18528,119380)end elseif Pd>19579 then if Pd>20925 then if Pd<=21373 then if Pd>21286 then Pd,Cd=Pc[14020]or Vc(6379,14020,31026),Cd+1 elseif Pd>21041 then if Bc>=2 then Pd=Pc[30605]or Vc(54504,30605,103286)continue end Pd=Pc[17147]or Vc(35118,17147,77638)else Cd,Pd=Cd+cc[11456],Pc[30089]or Vc(25970,30089,20457)end elseif Pd<=21385 then if a_>94 then Pd=Pc[-18040]or Vc(26379,-18040,115020)continue else Pd=Pc[4635]or Vc(54208,4635,28306)continue end else Cd,Pd=Cd-1,Pc[-13055]or Vc(7805,-13055,12628)end elseif Pd<=20296 then if Pd>20244 then v=v+Ac;yb=v if v~=v then Pd=Pc[-351]or Vc(62183,-351,102754)else Pd=Pc[27067]or Vc(60794,27067,86961)end elseif Pd>=20244 then Pd,oa=Pc[24346]or Vc(45022,24346,129798),Fd[cc[11113]+1]else ha,Pa=pa(_a,ja);ja=ha if ha==nil then Pd=Pc[-9557]or Vc(35653,-9557,99987)continue else Pd=24242 continue end end elseif Pd>20906 then Xb[Aa]=E[cc[35246]];Pd=Pc[-16918]or Vc(48261,-16918,100258)else if not Na then Pd=Pc[6700]or Vc(38995,6700,84334)continue end Pd=Pc[-16647]or Vc(26140,-16647,56573)end elseif Pd<=18882 then if Pd>=18691 then if Pd<=18820 then if Pd<=18691 then Y=tb(Ud(cc[11456],65535),56240);Pd=Pc[709]or Vc(51778,709,8729)else Bd,Pd,Tb,Cc=cc[11113],Pc[-1913]or Vc(37845,-1913,6667),cc[37422],cc[5324]end elseif a_>=246 then Pd=Pc[-788]or Vc(28137,-788,6616)continue else Pd=Pc[-8678]or Vc(22917,-8678,47005)continue end elseif Pd>=18493 then Xb[cc[5324]]=cc[35246];Pd=Pc[8141]or Vc(23595,8141,26432)elseif Pd>18388 then Ma[m]=mb;Pd=Pc[-25411]or Vc(27080,-25411,44110)else Pd,U=Pc[-17407]or Vc(20942,-17407,43168),{[2]=Xb[m],[1]=2}end elseif Pd<=19206 then if Pd>18997 then S,Pd=Qb[35246],Pc[-15993]or Vc(32800,-15993,130276)elseif Pd<=18912 then Ma[Md]=nil;Pd=Pc[23405]or Vc(5004,23405,48913)else cc[33476]=160;Pd=Pc[2331]or Vc(49403,2331,127856)end elseif Pd<=19313 then if a_<=226 then Pd=Pc[5867]or Vc(3975,5867,6930)continue elseif a_>237 then Pd=Pc[-2332]or Vc(12120,-2332,111424)continue elseif a_>235 then Pd=Pc[-18401]or Vc(28207,-18401,5916)continue elseif a_>231 then Pd=Pc[-9333]or Vc(61161,-9333,82018)continue else Pd=Pc[-27957]or Vc(64425,-27957,11152)continue end else Ma[Sa]=Na;Pd=Pc[21189]or Vc(65314,21189,21019)end elseif Pd>=8033 then if Pd<=13259 then if Pd>=11341 then if Pd>=12792 then if Pd<=12941 then if Pd>=12941 then Cd,Pd=Cd+1,Pc[-20341]or Vc(43434,-20341,104641)elseif Pd>12792 then Pd,nb=Pc[-18008]or Vc(29211,-18008,29567),id[tb(Ud(cc[11456],65535),43401)+1]else Kb=Oa(qd)if Kb~=nil and Kb.__iter~=nil then Pd=Pc[17680]or Vc(8534,17680,20428)continue elseif Wa(qd)=='table'then Pd=39665 continue end Pd=Pc[28474]or Vc(43584,28474,102844)end elseif Pd>=13259 then Ed[2]=Ed[3][Ed[1]];Pd=Pc[777]or Vc(36363,777,84975)else Pd,F=Pc[15689]or Vc(29416,15689,45739),w_[cc[35246]]end elseif Pd<=12085 then if Pd<=11790 then if Pd<11790 then ca[Ua]=sa(tb(r_(S,Ua),r_(jd,((Ua-1)%Jc)+1)));Pd=Pc[6039]or Vc(36438,6039,89540)else if P==2 then Pd=Pc[6511]or Vc(24891,6511,17218)continue elseif P==3 then Pd=Pc[17015]or Vc(4253,17015,2131)continue end Pd=Pc[8790]or Vc(18959,8790,13359)end elseif a_>=207 then Pd=Pc[-2080]or Vc(40353,-2080,83360)continue elseif a_>200 then Pd=14554 continue else Pd=Pc[13778]or Vc(27524,13778,21040)continue end elseif Pd>=12307 then ya[Ob]=Fd[m+1];Pd=Pc[-23194]or Vc(45843,-23194,122555)else Rd,N,rb=oc(Rd);Pd=Pc[-30885]or Vc(7404,-30885,34801)end elseif Pd>9714 then if Pd>10131 then if Pd<=10504 then Pd,Cd=Pc[-24733]or Vc(2664,-24733,14607),Cd+1 else Jb,hd,ua=wc.__iter(Jb);Pd=Pc[23391]or Vc(33475,23391,120541)end elseif Pd>10124 then Pd,Cd=Pc[-2303]or Vc(26686,-2303,23357),Cd+cc[11456]elseif Pd>=10124 then Cd,Pd=Cd+cc[11456],Pc[-1100]or Vc(15985,-1100,1270)else bb[Ya]=Fd[Sa+1];Pd=Pc[8819]or Vc(32970,8819,85592)end elseif Pd<8968 then if Pd>8217 then oa[3][oa[1]]=Xb[cc[5324]];Pd=Pc[11892]or Vc(59450,11892,121649)elseif Pd<=8033 then if a_>2 then Pd=Pc[-31890]or Vc(11479,-31890,130867)continue elseif a_>1 then Pd=Pc[25766]or Vc(59532,25766,127617)continue else Pd=Pc[-30661]or Vc(14570,-30661,9020)continue end else Xb[cc[5324]]=Gc(Sc,bb);Pd=Pc[418]or Vc(64452,418,105886)end elseif Pd<9714 then if Pd>8968 then Pd,Cd=Pc[-3863]or Vc(65032,-3863,92347),Cd-1 else zd(Xb,Bd,Bd+xb-1,cc[27527],Xb[Cc]);Pd=Pc[-25489]or Vc(46323,-25489,114536)end else if Y>=32768 then Pd=7481 continue end Pd=Pc[-2965]or Vc(8069,-2965,6375)end elseif Pd>=15386 then if Pd<16888 then if Pd<=15700 then if Pd<15700 then if Pd>=15524 then Pd,Na=Pc[22982]or Vc(50069,22982,1050),Ma[Sa]else if vb<0 then Pd=25166 continue end Pd=Pc[-12498]or Vc(31600,-12498,127816)end else cc[33476]=38;Pd=Pc[-17231]or Vc(57816,-17231,118879)end elseif Pd<16283 then Pd,Cd=Pc[27891]or Vc(62989,27891,103105),Cd-1 else Pd,ce=Pc[5171]or Vc(41423,5171,120985),{Xb[Mc](Xb[Mc+1],Xb[Mc+2])}end elseif Pd>17151 then if Pd>=17807 then jd,Pd='zJ\147\53\\\31\22'..cc[35246],Pc[27102]or Vc(44987,27102,87763)else Xb[cc[11113]]=Xb[cc[37422]]/cc[35246];Pd=Pc[26483]or Vc(31411,26483,18856)end elseif Pd>17141 then if ce[1]~=nil then Pd=Pc[-29531]or Vc(33482,-29531,88791)continue else Pd=Pc[9957]or Vc(189,9957,12700)continue end elseif Pd>16888 then U[3]=U;Pd=Pc[-3753]or Vc(62951,-3753,113977)else Cd,ed,Ma,ga=1,-1,ta({},{__mode='v'}),{};Pd=Pc[-22328]or Vc(6581,-22328,10418)end elseif Pd<14400 then if Pd>=14203 then if Pd<=14203 then xb,Pd=if Tb==0 then(ed-Bd+1)else(Tb-1),Pc[-24309]or Vc(27864,-24309,49029)else Pd,Cd=Pc[-7110]or Vc(40220,-7110,107547),Cd+cc[11456]end elseif Pd>=14137 then qd,d_,O=Kb.__iter(qd);Pd=Pc[2347]or Vc(10050,2347,702)elseif Pd>13396 then Xb[cc[5324]][cc[11113]+1]=Xb[cc[37422]];Pd=Pc[19416]or Vc(21461,19416,40530)else Tc,Pd=R[Cd],Pc[-24737]or Vc(56883,-24737,128254)end elseif Pd<=14644 then if Pd>14554 then R[Cd]={[33476]=196,[11113]=tb(cc[11113],193),[37422]=0,[5324]=tb(cc[5324],188)};Pd=Pc[27326]or Vc(15201,27326,1542)elseif Pd>=14554 then Xb[cc[5324]]=Xb[cc[37422]]/Xb[cc[11113]];Pd=Pc[2791]or Vc(45254,2791,99173)else Cd,Pd=Cd+cc[11456],Pc[-21428]or Vc(21912,-21428,40095)end elseif Pd<=14691 then Db,Pd=if cb==0 then(ed-nc+1)else(cb-1),Pc[14274]or Vc(50232,14274,123658)elseif a_>73 then Pd=Pc[11200]or Vc(29463,11200,46800)continue else Pd=Pc[-3075]or Vc(32684,-3075,10061)continue end elseif Pd<=3904 then if Pd<=2174 then if Pd>=1709 then if Pd<2158 then if Pd>1910 then Cd,Pd=Cd+1,31538 elseif Pd>=1910 then Xb[cc[5324]]=Xb[cc[11113]];Pd=Pc[28898]or Vc(35014,28898,113509)elseif a_>81 then Pd=Pc[12081]or Vc(27078,12081,22629)continue else Pd=Pc[-11733]or Vc(31386,-11733,28298)continue end elseif Pd>=2174 then Pd,Cd=Pc[-31330]or Vc(63269,-31330,129602),Cd+1 else pa,_a,ja=Ma if Wa(pa)~='function'then Pd=Pc[-19851]or Vc(64818,-19851,9740)continue end Pd=Pc[-20923]or Vc(43174,-20923,109826)end elseif Pd>=873 then if Pd<=1033 then if Pd>873 then R[Cd]={[11113]=tb(cc[11113],165),[33476]=196,[5324]=tb(cc[5324],101),[37422]=0};Pd=Pc[4213]or Vc(59697,4213,120886)else Pd,Cd=Pc[-18664]or Vc(11196,-18664,114359),Cd-1 end else Pd,ba=52673,R[Cd]end elseif Pd<=650 then if Pd>110 then Fc=Xb[B];dc,od,Pd,Ba=ab,B+1,35269,1 elseif a_>67 then Pd=Pc[-24990]or Vc(35415,-24990,128546)continue elseif a_>63 then Pd=Pc[-30016]or Vc(33972,-30016,118448)continue else Pd=Pc[-2349]or Vc(3438,-2349,19724)continue end else Pd,m=Pc[3985]or Vc(52556,3985,4793),Cb[11113]end elseif Pd<2900 then if Pd>2368 then if Pd>2386 then Xb[cc[11113]]=Xb[cc[37422]]%cc[35246];Pd=31538 else Cd,Pd=Cd-1,Pc[18097]or Vc(59834,18097,86623)end elseif Pd>2273 then yb=v if ka~=ka then Pd=Pc[-18389]or Vc(13568,-18389,117765)else Pd=Pc[8756]or Vc(40189,8756,74554)end elseif Pd>2179 then R[Cd]={[33476]=196,[37422]=0,[11113]=tb(cc[11113],28),[5324]=tb(cc[5324],204)};Pd=Pc[31309]or Vc(63213,31309,130442)else Cd,Pd=Cd-1,Pc[-16300]or Vc(50903,-16300,29819)end elseif Pd<3834 then if Pd>3395 then Xb[cc[5324]]=nil;Pd=Pc[12570]or Vc(36028,12570,112571)elseif Pd<3395 then bb[Ya]=Na;Pd=Pc[-5634]or Vc(572,-5634,117810)elseif a_>222 then Pd=Pc[-27590]or Vc(28174,-27590,14854)continue elseif(Xb[cc[5324]]==nil)~=cc[7629]then Pd=49993 continue else Pd=Pc[-24520]or Vc(8347,-24520,574)continue end elseif Pd>3834 then Pd,P=Pc[-11947]or Vc(39575,-11947,7699),cc[55798]else Cd,Pd=Cd-1,Pc[-2562]or Vc(49998,-2562,91811)end elseif Pd>6806 then if Pd<=7389 then if Pd<=6940 then if Pd>=6940 then Xb[Mc+2+yb]=ce[yb];Pd=Pc[31951]or Vc(48862,31951,121155)elseif Pd<6856 then vb,Pd,I=cc[11113]-1,Pc[-8330]or Vc(11649,-8330,22462),cc[5324]else Md,Ed=Rd(N,rb);rb=Md if Md==nil then Pd=Pc[26961]or Vc(9698,26961,3193)continue else Pd=Pc[11293]or Vc(22993,11293,35388)continue end end elseif Pd>=7389 then a_,Pd=cc[33476],Pc[-11377]or Vc(20956,-11377,4582)elseif a_<56 then Pd=Pc[-27779]or Vc(18010,-27779,5735)continue else Pd=Pc[14263]or Vc(22263,14263,123236)continue end elseif Pd<=7780 then if Pd<7780 then if Pd<7509 then Pd,Y=Pc[-29874]or Vc(16108,-29874,129984),Y-65536 else kb=Oa(pa)if kb~=nil and kb.__iter~=nil then Pd=Pc[27740]or Vc(25757,27740,18770)continue elseif Wa(pa)=='table'then Pd=Pc[-15239]or Vc(48322,-15239,112327)continue end Pd=Pc[-5149]or Vc(36283,-5149,117245)end else Cd,Pd=Cd+1,Pc[12235]or Vc(14315,12235,34612)end elseif Pd<=7849 then ed,Pd=I+vb-1,Pc[2553]or Vc(55996,2553,103196)else Cd,Pd=Cd-1,Pc[17497]or Vc(11603,17497,99255)end elseif Pd<6294 then if Pd>5356 then if Pd>=5737 then Mc,Pd=cc[5324],Pc[-1146]or Vc(13102,-1146,115488)elseif cc[37422]==230 then Pd=Pc[27459]or Vc(12203,27459,24736)continue elseif cc[37422]==13 then Pd=Pc[-19074]or Vc(41921,-19074,86599)continue elseif cc[37422]==127 then Pd=Pc[23479]or Vc(49043,23479,122362)continue elseif cc[37422]==46 then Pd=Pc[18649]or Vc(37707,18649,121166)continue else Pd=Pc[-28901]or Vc(65470,-28901,5855)continue end elseif Pd>3947 then R[Cd]={[11113]=tb(cc[11113],32),[37422]=0,[33476]=10,[5324]=tb(cc[5324],88)};Pd=Pc[-27113]or Vc(20400,-27113,29367)elseif Pd<3947 then ya[Ob]=mb;Pd=Pc[23572]or Vc(27834,23572,29796)else mb,Pd=Ma[m],Pc[-23278]or Vc(13525,-23278,15212)end elseif Pd<6769 then if Pd<=6596 then if Pd<6596 then Xb[tb(cc[5324],113)]=Gc(nb,ya);Pd=Pc[15475]or Vc(38396,15475,116238)else v,Ac,Pd,ka=1,1,Pc[-7808]or Vc(26438,-7808,56275),Ra end else Rd,N,rb=Ma if Wa(Rd)~='function'then Pd=Pc[-4942]or Vc(45187,-4942,84863)continue end Pd=Pc[-11219]or Vc(59238,-11219,10859)end elseif Pd<=6769 then Ua=ic if K~=K then Pd=Pc[-29245]or Vc(26956,-29245,13320)else Pd=64396 end else ba[35246]=Rb(ba[35246],cc[35246]);Pd=Pc[24217]or Vc(18856,24217,37075)end elseif Pd>50009 then if Pd>58024 then if Pd<=61490 then if Pd<=59478 then if Pd>58792 then if Pd<=59217 then if Pd<=58835 then if Pd>=58835 then zd(jb[57522],1,vb,I,Xb);Pd=Pc[21823]or Vc(44232,21823,104303)else Xb[Mc+2]=ce[1];Pd=Pc[-16524]or Vc(9777,-16524,27288)end else R[Cd]={[11113]=tb(cc[11113],164),[33476]=196,[5324]=tb(cc[5324],15),[37422]=0};Pd=Pc[26121]or Vc(40787,26121,107976)end elseif Pd>59464 then if not Xb[cc[5324]]then Pd=Pc[30736]or Vc(29774,30736,9425)continue end Pd=31538 else R[Cd]={[11113]=tb(cc[11113],23),[5324]=tb(cc[5324],207),[33476]=196,[37422]=0};Pd=31538 end elseif Pd>58558 then if Pd<=58677 then Pd,mb=18420,{[3]=Xb,[1]=m}else Pb,Pd=Xb[cc[5324]],Pc[-18945]or Vc(37967,-18945,96418)end elseif Pd>58434 then Xb[cc[5324]]=Xb[cc[37422]]-Xb[cc[11113]];Pd=Pc[20344]or Vc(26533,20344,19138)elseif Pd<58434 then R[Cd]={[33476]=10,[11113]=tb(cc[11113],103),[5324]=tb(cc[5324],160),[37422]=0};Pd=31538 else Xb[cc[5324]]={};Pd=Pc[-13271]or Vc(38603,-13271,122208)end elseif Pd>60508 then if Pd>61257 then if Pd<=61454 then Xb[cc[11113]]=Xb[cc[37422]]*cc[35246];Pd=Pc[31896]or Vc(16487,31896,29444)elseif(Xb[cc[5324]]==cc[35246])~=cc[7629]then Pd=Pc[25380]or Vc(60224,25380,120416)continue else Pd=Pc[-16233]or Vc(39218,-16233,14053)continue end elseif Pd>60845 then ba[28957]=Rb(ba[28957],cc[28957]);Pd=Pc[31981]or Vc(1876,31981,106700)elseif Pd>60839 then wc=Oa(Jb)if wc~=nil and wc.__iter~=nil then Pd=Pc[-25285]or Vc(25291,-25285,48940)continue elseif Wa(Jb)=='table'then Pd=Pc[18207]or Vc(20317,18207,37560)continue end Pd=Pc[-5225]or Vc(24876,-5225,31168)else Xb[cc[37422]]=if e_ then e_ else cc[35246];Pd=Pc[-16196]or Vc(59949,-16196,121162)end elseif Pd>=60455 then if Pd<60508 then R[Cd]={[5324]=tb(cc[5324],134),[37422]=0,[33476]=196,[11113]=tb(cc[11113],86)};Pd=Pc[12121]or Vc(28688,12121,17175)else Cd,Pd=Cd+1,Pc[32556]or Vc(7552,32556,47253)end elseif Pd>59783 then Pd,Cd=55275,Cd+1 elseif Pd>=59783 then if(Ba>=0 and od>dc)or((Ba<0 or Ba~=Ba)and od<dc)then Pd=Pc[30264]or Vc(28548,30264,263)else Pd=Pc[4252]or Vc(7930,4252,20363)end else Cd,Pd=Cd+cc[5324],Pc[-14982]or Vc(7308,-14982,10155)end elseif Pd>63346 then if Pd>=64669 then if Pd>=65216 then if Pd<=65216 then if a_>=154 then Pd=Pc[20908]or Vc(47133,20908,65906)continue elseif a_>138 then Pd=Pc[-6080]or Vc(19856,-6080,10850)continue elseif a_>131 then Pd=Pc[-6881]or Vc(34249,-6881,2357)continue else Pd=Pc[21780]or Vc(21939,21780,35453)continue end else Pd,Cd=Pc[7946]or Vc(16581,7946,152),Cd+1 end elseif Pd<64877 then if Pd<=64669 then Cd,Pd=Cd-1,Pc[28269]or Vc(39393,28269,116832)elseif a_<122 then Pd=Pc[-6887]or Vc(39391,-6887,83517)continue else Pd=Pc[-8357]or Vc(43415,-8357,107148)continue end else zd(hc,1,Ec,wb,Xb);Pd=Pc[-29211]or Vc(10879,-29211,6396)end elseif Pd>=64309 then if Pd<64396 then Pd,Cd=Pc[15758]or Vc(6142,15758,23165),Cd+cc[11456]elseif(be>=0 and ic>K)or((be<0 or be~=be)and ic<K)then Pd=Pc[7136]or Vc(39804,7136,98840)else Pd=Pc[30455]or Vc(52569,30455,9913)end elseif Pd<=63801 then if Pd>63635 then if Xb[cc[5324]]then Pd=14400 continue end Pd=Pc[7808]or Vc(32373,7808,17650)else R[Cd]={[11113]=tb(cc[11113],3),[37422]=0,[5324]=tb(cc[5324],42),[33476]=10};Pd=Pc[13095]or Vc(61398,13095,119381)end else Cd,Pd=Cd+cc[11456],31538 end elseif Pd>=62279 then if Pd>63229 then if Pd<63346 then Cd,Pd=Cd-1,Pc[-16359]or Vc(44358,-16359,93249)elseif(Ac>=0 and v>ka)or((Ac<0 or Ac~=Ac)and v<ka)then Pd=Pc[-30910]or Vc(32931,-30910,82854)else Pd=Pc[14068]or Vc(10926,14068,31207)end elseif Pd>62864 then Pd,Cd=Pc[-8565]or Vc(61097,-8565,94734),Cd-1 elseif Pd<=62279 then Cd,Pd=Cd+cc[11456],Pc[-14148]or Vc(24168,-14148,25871)else R[Cd]={[33476]=10,[11113]=tb(cc[11113],209),[37422]=0,[5324]=tb(cc[5324],207)};Pd=31538 end elseif Pd<=61829 then if Pd>=61829 then ya=Ib(wa);Pd=Pc[17547]or Vc(50508,17547,19087)elseif Pd<61658 then if Bc>=3 then Pd=Pc[16819]or Vc(14937,16819,10308)continue end Pd=15700 elseif a_>=159 then Pd=45490 continue elseif a_<157 then Pd=Pc[-10569]or Vc(59800,-10569,82699)continue else Pd=Pc[-18285]or Vc(583,-18285,110823)continue end elseif Pd>61915 then R[Cd]={[33476]=10,[11113]=tb(cc[11113],252),[5324]=tb(cc[5324],40),[37422]=0};Pd=Pc[1712]or Vc(1796,1712,10787)elseif sc==0 then Pd=Pc[-18337]or Vc(29209,-18337,25871)continue else Pd=Pc[-12791]or Vc(58034,-12791,101646)continue end elseif Pd>53950 then if Pd<=55448 then if Pd<55266 then if Pd>54462 then if Pd>54648 then Cd,Pd=Cd+cc[11456],Pc[-21758]or Vc(26683,-21758,23344)else Xb[cc[11113]]=if Pb then Pb else Xb[cc[37422]];Pd=Pc[-16735]or Vc(14275,-16735,14936)end elseif Pd<=54354 then if Pd<=53973 then R[Cd]={[5324]=tb(cc[5324],36),[37422]=0,[33476]=196,[11113]=tb(cc[11113],95)};Pd=Pc[-15569]or Vc(34724,-15569,109251)elseif Xb[cc[5324]]<Xb[cc[27527]]then Pd=Pc[-9129]or Vc(7093,-9129,115295)continue else Pd=Pc[-14927]or Vc(50073,-14927,119806)continue end else Pd,Cd=Pc[4992]or Vc(26441,4992,19950),Cd+1 end elseif Pd>55353 then if Pd>=55448 then Na,Pd={[3]=Xb,[1]=Sa},Pc[14270]or Vc(329,14270,17063)else H,Pd=Cb[5324],Pc[1554]or Vc(59054,1554,21059)end elseif Pd<55353 then if Pd>=55275 then if a_<=129 then Pd=49441 continue elseif a_>196 then Pd=Pc[-9347]or Vc(8782,-9347,8364)continue elseif a_<161 then Pd=Pc[22379]or Vc(33040,22379,78981)continue elseif a_>175 then Pd=Pc[-25636]or Vc(54935,-25636,6078)continue elseif a_>163 then Pd=Pc[-16809]or Vc(54060,-16809,121477)continue elseif a_>=163 then Pd=Pc[3628]or Vc(58191,3628,2710)continue else Pd=Pc[3830]or Vc(43442,3830,74880)continue end else Cb,Pd=R[Cd],Pc[-15994]or Vc(15901,-15994,124988)end else ac=ac+J;Ya=ac if ac~=ac then Pd=Pc[26224]or Vc(24190,26224,25853)else Pd=Pc[-20763]or Vc(16318,-20763,126503)end end elseif Pd<56410 then if Pd<55884 then if Pd<55841 then if Pd<=55635 then Xb[cc[37422]]=Xb[cc[5324]]-cc[35246];Pd=31538 elseif a_<250 then Pd=Pc[31338]or Vc(21200,31338,44743)continue elseif a_<=250 then Pd=Pc[-8643]or Vc(12042,-8643,15485)continue else Pd=53930 continue end else Pd,Cd=Pc[-4255]or Vc(27639,-4255,117113),Cd-1 end elseif Pd>55884 then R[Cd]={[33476]=10,[5324]=tb(cc[5324],192),[11113]=tb(cc[11113],53),[37422]=0};Pd=Pc[10362]or Vc(37927,10362,122692)elseif a_<208 then Pd=Pc[-8365]or Vc(45216,-8365,87239)continue else Pd=Pc[4408]or Vc(62042,4408,117363)continue end elseif Pd>57246 then if Pd<=57921 then ic=ic+be;Ua=ic if ic~=ic then Pd=Pc[-25980]or Vc(17098,-25980,19854)else Pd=Pc[-2785]or Vc(38021,-2785,89932)end else Cd,Pd=Cd+1,Pc[-8450]or Vc(34914,-8450,113401)end elseif Pd>=57246 then R[Cd]={[37422]=0,[33476]=10,[5324]=tb(cc[5324],53),[11113]=tb(cc[11113],88)};Pd=Pc[18350]or Vc(21012,18350,24851)elseif Pd>56410 then R[Cd]={[5324]=tb(cc[5324],218),[33476]=196,[11113]=tb(cc[11113],72),[37422]=0};Pd=Pc[10101]or Vc(59847,10101,120932)else Pd,Rb=Pc[-23608]or Vc(52779,-23608,98512),function(sd,Ja)if type(sd)~='string'or type(Ja)~='string'or#sd==0 then return sd end local q,fa_='zJ\147\53\\\31\22'..Ja,Ib(#sd)for _b=1,#sd do fa_[_b]=sa(tb(r_(sd,_b),r_(q,((_b-1)%#q)+1)))end return Fb(fa_)end end elseif Pd>52175 then if Pd<53361 then if Pd>=53150 then if Pd>53150 then ac,Zb,Pd,J=1,Ga,50958,1 else Pd,Cd=Pc[-3938]or Vc(35858,-3938,112393),Cd+1 end elseif Pd<=52786 then if Pd>52673 then if(Xb[cc[5324]]==cc[35246])~=cc[7629]then Pd=Pc[-28964]or Vc(2190,-28964,30545)continue else Pd=Pc[-24770]or Vc(39835,-24770,82188)continue end else Pd,Bc=Pc[15549]or Vc(61654,15549,90669),cc[55798]end else R[Cd]={[33476]=10,[37422]=0,[11113]=tb(cc[11113],18),[5324]=tb(cc[5324],131)};Pd=Pc[6293]or Vc(48980,6293,99795)end elseif Pd>=53930 then if Pd>=53950 then R[Cd]={[5324]=tb(cc[5324],207),[37422]=0,[11113]=tb(cc[11113],193),[33476]=10};Pd=Pc[-1014]or Vc(40865,-1014,107206)else wb,Ca,sc=tb(cc[5324],221),tb(cc[37422],61),tb(cc[11113],101);Pd=Pc[-32339]or Vc(5123,-32339,12408)end elseif Pd<=53503 then if Pd<=53361 then Ed[3]=Ed;Pd=Pc[2258]or Vc(47153,2258,109255)else Xb[cc[11113]][Xb[cc[37422]]]=Xb[cc[5324]];Pd=31538 end else R[Cd]={[11113]=tb(cc[11113],190),[33476]=196,[5324]=tb(cc[5324],205),[37422]=0};Pd=Pc[27403]or Vc(54476,27403,8043)end elseif Pd>=51106 then if Pd<=52048 then if Pd>51704 then Pd,Cd=Pc[-19614]or Vc(4192,-19614,8967),Cd+cc[11456]elseif Pd<51704 then if Bc>=1 then Pd=Pc[-29847]or Vc(26722,-29847,48029)continue end Pd=Pc[19427]or Vc(63455,19427,4704)else w_[cc[35246]]=Xb[cc[5324]];Pd=31538 end elseif Pd>52100 then Xb[cc[5324]]=Xb[cc[37422]]*Xb[cc[11113]];Pd=Pc[-22379]or Vc(14659,-22379,3032)else Jb,hd,ua=Ma if Wa(Jb)~='function'then Pd=Pc[25367]or Vc(41714,25367,66292)continue end Pd=Pc[-20949]or Vc(33441,-20949,120635)end elseif Pd<50885 then if Pd<=50381 then if Pd<=50234 then Ob=md if fb~=fb then Pd=31538 else Pd=Pc[13968]or Vc(19269,13968,10232)end else Mb[2]=Mb[3][Mb[1]];Mb[3]=Mb;Mb[1]=2;Ma[Lb]=nil;Pd=Pc[-29573]or Vc(47350,-29573,110826)end else Cd,Pd=Cd+1,Pc[-27687]or Vc(22521,-27687,9953)end elseif Pd<51033 then if Pd<50958 then Xb[cc[11113]]=Ib(cc[27527]);Pd=Pc[15018]or Vc(60655,15018,120716)else Ya=ac if Zb~=Zb then Pd=31538 else Pd=Pc[9926]or Vc(5260,9926,2837)end end else Xb[cc[37422]]=Xb[cc[5324]]+cc[35246];Pd=Pc[9849]or Vc(1403,9849,12272)end elseif Pd>42716 then if Pd>=46844 then if Pd>48725 then if Pd<49441 then if Pd<=48979 then if Pd<48979 then if Pd>=48917 then Pd,Jc=Pc[-23380]or Vc(5730,-23380,2487),#jd elseif a_>=125 then Pd=Pc[-30325]or Vc(4496,-30325,2832)continue elseif a_>114 then Pd=Pc[32445]or Vc(37133,32445,74393)continue elseif a_>=114 then Pd=Pc[-2023]or Vc(55469,-2023,17913)continue else Pd=Pc[27651]or Vc(56463,27651,117539)continue end else Pd,Cd=Pc[-22074]or Vc(63937,-22074,8864),Cd-1 end elseif Pd>49120 then Pd,Aa=Pc[-2225]or Vc(40626,-2225,101915),cc[5324]else if cc[5324]~=0 then Pd=Pc[-2151]or Vc(18830,-2151,124631)continue end Pd=Pc[-6348]or Vc(38747,-6348,122320)end elseif Pd>49553 then if Pd>49993 then ae=Oa(Rd)if ae~=nil and ae.__iter~=nil then Pd=Pc[-20986]or Vc(52132,-20986,108949)continue elseif Wa(Rd)=='table'then Pd=Pc[22621]or Vc(61330,22621,1540)continue end Pd=Pc[300]or Vc(2616,300,39333)else Pd,Cd=Pc[16884]or Vc(39539,16884,108776),Cd+cc[11456]end elseif Pd<49553 then if Pd>49441 then if Xb[cc[5324]]==Xb[cc[27527]]then Pd=Pc[-25835]or Vc(52676,-25835,130925)continue else Pd=58024 continue end elseif a_>74 then Pd=29797 continue elseif a_>38 then Pd=Pc[-23381]or Vc(62654,-23381,128166)continue elseif a_<=10 then Pd=Pc[-28171]or Vc(21563,-28171,49935)continue elseif a_>=24 then Pd=21825 continue elseif a_>12 then Pd=Pc[-18606]or Vc(23316,-18606,123914)continue elseif cc[37422]==213 then Pd=Pc[-28822]or Vc(17871,-28822,26513)continue elseif cc[37422]==94 then Pd=Pc[24587]or Vc(43704,24587,126455)continue elseif cc[37422]==70 then Pd=Pc[-715]or Vc(8979,-715,110375)continue elseif cc[37422]==198 then Pd=Pc[-15346]or Vc(9306,-15346,126817)continue else Pd=Pc[8170]or Vc(10956,8170,31204)continue end else Pd,Sa=Pc[972]or Vc(47192,972,108348),Tc[11113]end elseif Pd<=47735 then if Pd>47157 then if Pd>47254 then ya[Ob]=U;Pd=Pc[-20902]or Vc(59035,-20902,125507)else Cd,Pd=Cd+1,Pc[28051]or Vc(24779,28051,21344)end elseif Pd>47063 then Xb[cc[5324]]=F;Pd=Pc[-17361]or Vc(4121,-17361,8990)elseif Pd>=47063 then Pd,Ec=Pc[-21891]or Vc(19902,-21891,128632),sc-1 elseif a_<175 then Pd=Pc[29760]or Vc(57470,29760,109691)continue else Pd=Pc[16136]or Vc(43732,16136,108420)continue end elseif Pd<48604 then if Pd>=48520 then R[Cd]={[33476]=196,[5324]=tb(cc[5324],242),[37422]=0,[11113]=tb(cc[11113],149)};Pd=Pc[25209]or Vc(52403,25209,128936)elseif Pd>48144 then if a_>236 then Pd=Pc[-29332]or Vc(45020,-29332,77115)continue end Pd=Pc[27910]or Vc(53299,27910,123688)else bb[Ya]=f_;Pd=Pc[-12612]or Vc(42865,-12612,76013)end elseif Pd<=48604 then Cd,Pd=Cd+1,Pc[10796]or Vc(26763,10796,23600)else Pd,Ra=Pc[3209]or Vc(42918,3209,118366),cc[35246]end elseif Pd>44734 then if Pd<=45490 then if Pd>45377 then if Pd>45405 then if a_>159 then Pd=Pc[-21316]or Vc(16895,-21316,28796)continue elseif not(Xb[cc[5324]]<=Xb[cc[27527]])then Pd=Pc[8046]or Vc(9378,8046,115356)continue else Pd=Pc[3093]or Vc(4916,3093,12806)continue end elseif a_>139 then Pd=49475 continue else Pd=Pc[-3294]or Vc(28380,-3294,7959)continue end elseif Pd<45377 then if Pd<=45141 then Pd,Cd=Pc[13990]or Vc(22853,13990,27618),Cd+cc[11456]else Xb[tb(cc[5324],6)]=Y;Pd=Pc[-19672]or Vc(19772,-19672,29755)end else Pd=Pc[-2953]or Vc(55769,-2953,22317)continue end elseif Pd>=46368 then if Pd<=46368 then Xb[cc[11113]]=Xb[cc[37422]][cc[5324]+1];Pd=Pc[-23502]or Vc(51874,-23502,129465)else Pd,Cd=Pc[25722]or Vc(11234,25722,122139),Cd+1 end elseif Pd>46074 then Xb[cc[5324]]=w_[cc[35246]];Pd=Pc[-13498]or Vc(9089,-13498,3750)elseif Pd<46074 then Pd,Rc=Pc[30313]or Vc(22907,30313,21236),Fd[cc[11113]+1]else Xb[Aa+1]=E;Pd=Pc[-231]or Vc(24068,-231,47774)end elseif Pd>=43789 then if Pd>=44216 then if Pd<=44216 then Cd,Pd=Cd-1,Pc[-22787]or Vc(58521,-22787,108215)else Cd,Pd=Cd-1,Pc[6929]or Vc(19287,6929,6147)end elseif Pd>=44190 then R[Cd]={[33476]=10,[37422]=0,[11113]=tb(cc[11113],108),[5324]=tb(cc[5324],209)};Pd=Pc[-22857]or Vc(53067,-22857,128480)elseif Pd<44132 then Pd,Cd=Pc[29771]or Vc(6881,29771,122986),Cd+1 else Rd,N,rb=ae.__iter(Rd);Pd=Pc[14805]or Vc(62336,14805,24333)end elseif Pd<43288 then if Pd>=43222 then Xb[cc[11113]]=Fc;Pd=Pc[1855]or Vc(22124,1855,40203)elseif Pd<42956 then od=od+Ba;uc=od if od~=od then Pd=Pc[31667]or Vc(17815,31667,23272)else Pd=Pc[31354]or Vc(53962,31354,102166)end elseif(J>=0 and ac>Zb)or((J<0 or J~=J)and ac<Zb)then Pd=Pc[9643]or Vc(18783,9643,31708)else Pd=Pc[6752]or Vc(22082,6752,55227)end elseif Pd>=43336 then Pd,Sc=Pc[29267]or Vc(13786,29267,125350),id[cc[35246]+1]elseif(qb>=0 and md>fb)or((qb<0 or qb~=qb)and md<fb)then Pd=Pc[-31285]or Vc(55890,-31285,125129)else Pd=Pc[-31566]or Vc(15708,-31566,107307)end elseif Pd>39586 then if Pd<41595 then if Pd>=40889 then if Pd>=41286 then if Pd>41286 then if cc[37422]==101 then Pd=Pc[20098]or Vc(20219,20098,127403)continue elseif cc[37422]==115 then Pd=Pc[-27838]or Vc(37667,-27838,73939)continue elseif cc[37422]==66 then Pd=Pc[29543]or Vc(10119,29543,29954)continue elseif cc[37422]==153 then Pd=Pc[27840]or Vc(26553,27840,116382)continue else Pd=Pc[11684]or Vc(58724,11684,23247)continue end else Cd,Pd=Cd+cc[11456],31538 end elseif Pd<=40980 then if Pd>40889 then Pd,Cd=Pc[-17545]or Vc(47522,-17545,75669),Cd+1 else Xb[cc[37422]]=Xb[cc[11113]]+Xb[cc[5324]];Pd=Pc[25450]or Vc(53751,25450,122996)end else f_,Pd={[2]=Xb[Sa],[1]=2},Pc[30209]or Vc(16146,30209,6992)end elseif Pd>40402 then if Pd>40455 then Cd,Pd=Cd+1,Pc[13325]or Vc(1042,13325,20433)else Pd,e_=Pc[-9664]or Vc(43121,-9664,68731),Xb[cc[11113]]end elseif Pd>39785 then Pd,Cd=Pc[-20022]or Vc(36324,-20022,111747),Cd+1 elseif Pd>39665 then if(type(ia)=='boolean'and ia==cc[35246])~=cc[7629]then Pd=Pc[-28714]or Vc(24397,-28714,32368)continue else Pd=Pc[-14920]or Vc(8507,-14920,32358)continue end else qd,d_,O=oc(qd);Pd=Pc[30201]or Vc(47802,30201,114326)end elseif Pd<42155 then if Pd<=41809 then if Pd>41664 then if a_<10 then Pd=Pc[-27192]or Vc(21680,-27192,20434)continue elseif cc[37422]==9 then Pd=Pc[-17669]or Vc(57095,-17669,130173)continue elseif cc[37422]==23 then Pd=Pc[28146]or Vc(13398,28146,36230)continue elseif cc[37422]==87 then Pd=Pc[28754]or Vc(41136,28754,106271)continue elseif cc[37422]==154 then Pd=Pc[-29221]or Vc(2636,-29221,1368)continue else Pd=Pc[20457]or Vc(16083,20457,37132)continue end elseif Pd<41664 then F,Pd=F[cc[28957]][cc[1082]],Pc[27932]or Vc(40511,27932,90175)elseif a_<212 then Pd=Pc[-7129]or Vc(6230,-7129,40648)continue elseif a_>216 then Pd=Pc[-17924]or Vc(44679,-17924,124821)continue elseif a_>212 then Pd=Pc[-13625]or Vc(32151,-13625,6129)continue elseif Xb[cc[5324]]~=Xb[cc[27527]]then Pd=Pc[-9540]or Vc(42738,-9540,68191)continue else Pd=Pc[-12801]or Vc(18001,-12801,98)continue end elseif Pd>=42038 then Xb[cc[5324]]=Rc[3][Rc[1]];Pd=Pc[-31628]or Vc(33584,-31628,110135)else fc,Pd=Tc[5324],Pc[30889]or Vc(62977,30889,99013)end elseif Pd>=42692 then if Pd>42692 then Xb[cc[37422]]=not Xb[cc[11113]];Pd=Pc[-6592]or Vc(32633,-6592,17918)else E,Pd=Xb[cc[37422]],Pc[-27062]or Vc(18790,-27062,13117)end elseif Pd<42624 then if Pd>42155 then Pd,Ga=Pc[16107]or Vc(24874,16107,29763),Sc[42803]elseif a_<=126 then Pd=Pc[11483]or Vc(35741,11483,108180)continue elseif a_<129 then Pd=Pc[25155]or Vc(47402,25155,95387)continue elseif not(Xb[cc[5324]]<Xb[cc[27527]])then Pd=Pc[-4260]or Vc(8732,-4260,31941)continue else Pd=Pc[-18876]or Vc(61707,-18876,20261)continue end else ca=Ib(#S);ic,K,be,Pd=1,#S,1,Pc[-17650]or Vc(1853,-17650,35577)end elseif Pd>36605 then if Pd<=38107 then if Pd>37582 then if Pd>37915 then Cd,Pd=Cd-1,Pc[13240]or Vc(14181,13240,30724)else R[Cd]={[37422]=0,[33476]=10,[5324]=tb(cc[5324],154),[11113]=tb(cc[11113],25)};Pd=Pc[3043]or Vc(22565,3043,27458)end elseif Pd>37353 then R[Cd]={[11113]=tb(cc[11113],224),[37422]=0,[5324]=tb(cc[5324],41),[33476]=196};Pd=31538 elseif Pd<=36709 then Cd,Pd=Cd+1,31538 else f_[3]=f_;Pd=Pc[-10271]or Vc(21564,-10271,24153)end elseif Pd>=38671 then if Pd<=38671 then Qb[35246]=Fb(ca);Pd=Pc[11778]or Vc(34271,11778,130399)else Pd,Cd=48520,Cd-1 end elseif Pd>=38568 then Cd,Pd=Cd+cc[11456],Pc[-19749]or Vc(30953,-19749,19342)elseif Pd<=38320 then Cd,Pd=Cd+cc[11456],Pc[28592]or Vc(640,28592,12711)else Pd,Cd=Pc[-30345]or Vc(55317,-30345,92595),Cd-1 end elseif Pd<=35459 then if Pd>34524 then if Pd<=35269 then if Pd<35269 then Pd,Cd=25802,Cd-1 else uc=od if dc~=dc then Pd=Pc[-12873]or Vc(43499,-12873,83684)else Pd=Pc[-19909]or Vc(3680,-19909,107180)end end else cb,nc,Pd=cc[11113],cc[5324],Pc[25921]or Vc(2017,25921,26711)end elseif Pd>34495 then R[Cd]={[5324]=tb(cc[5324],114),[11113]=tb(cc[11113],22),[33476]=10,[37422]=0};Pd=Pc[6771]or Vc(27109,6771,22658)elseif Pd<=34323 then Cd,Pd=Cd-1,Pc[-24402]or Vc(10635,-24402,110851)else Cd,Pd=Cd-1,Pc[15100]or Vc(41648,15100,111156)end elseif Pd<36602 then if Pd>=36306 then Pd,Hd=Pc[14311]or Vc(29544,14311,29859),if Ca==0 then(ed-wb)else(Ca-1)elseif Pd<36011 then Cd,Pd=Cd+1,Pc[21666]or Vc(5307,21666,1834)else Cd,Pd=Cd-1,Pc[-25465]or Vc(27755,-25465,116214)end elseif Pd<36605 then xc(X);ga[Fa]=nil;Pd=Pc[-18453]or Vc(32081,-18453,31915)else Pd,Cd=Pc[13938]or Vc(56483,13938,120404),Cd-1 end end end return function(...)local k,ib,u_,Z,Xd,Oc,p;ib,p={},function(Za,ob,Q)ib[ob]=Sd(Q,549)-Sd(Za,31947)return ib[ob]end;k=ib[-31162]or p(65291,-31162,77988)while k~=60317 do if k>28655 then if k>44737 then if k<64508 then zd(Oc,1,t_,0,Xd);k=ib[-31507]or p(1744,-31507,55391)else Z[62499]=u_-t_;k=ib[-7017]or p(60754,-7017,43241)end elseif k<44737 then Z,k,Xd={[62499]=0,[57522]={}},ib[1854]or p(62596,1854,49795),Ib(ud)else Oc,u_=Dc(...);k=35483 end elseif k>14423 then if k<=24671 then if t_<u_ then k=ib[28526]or p(16625,28526,80403)continue end k=ib[-13577]or p(2868,-13577,58827)else return Ka(Xd,Z)end elseif k>6451 then if t_>0 then k=ib[-23986]or p(7835,-23986,78063)continue end k=ib[18248]or p(6014,18248,52785)else zd(Oc,t_+1,u_,1,Z[57522]);k=ib[-18105]or p(29620,-18105,32075)end end end end return Gc(Ub,Wd or{})end)local s_;s_,na={[0]=0},function()s_[0]=s_[0]+1 return{[3]=s_,[1]=s_[0]}end;_c=Nb return(function()return _c(td(dd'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'),{})end)()(...)
+print("[Plantsaken] loading...")
+
+local Players          = game:GetService("Players")
+local ReplicatedStorage= game:GetService("ReplicatedStorage")
+local RunService       = game:GetService("RunService")
+local Debris           = game:GetService("Debris")
+local Lighting         = game:GetService("Lighting")
+local TweenService     = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+local HttpService      = game:GetService("HttpService")
+
+local LocalPlayer = Players.LocalPlayer
+if not LocalPlayer then return end
+local PlayerGui   = LocalPlayer:WaitForChild("PlayerGui")
+local Camera      = workspace.CurrentCamera
+
+local PlayersFolder = workspace:WaitForChild("Players", 10)
+if not PlayersFolder then return end
+local killersFolder   = PlayersFolder:WaitForChild("Killers", 10)
+local survivorsFolder = PlayersFolder:WaitForChild("Survivors", 10)
+if not killersFolder or not survivorsFolder then return end
+
+local Settings = {
+    AutoBlock          = false,
+    GS_Enabled         = false,
+    GS_StartDelay      = 0.25,
+    GS_FlowDelay       = 0.12,
+    GS_ConnectDelay    = 0.12,
+    GS_GearDelay       = 0.10,
+    GS_LockDelay       = 0.15,
+    HitboxLength       = 9,
+    HitboxWidth        = 6,
+    HitboxHeight       = 7,
+    ShowHitboxVisual   = true,
+    HitboxTransparency = 0.45,
+    OutlineTransparency= 0.4,
+    GlobalAimbotEnabled          = false,
+    GlobalAimbotMode             = "Character Lock",
+    AimbotGH_Chance_FreezeChar   = false,
+    AimbotGH_Chance_Delay        = 0.3,
+    AimbotGH_LockDuration_Chance = 1.5,
+    AimbotGH_Prediction_Chance   = 3,
+    DusekkarTargetMode = "Killer",
+    DusekkarPredict    = 0.5,
+}
+
+_G.AutoBlockEnabled    = _G.AutoBlockEnabled    or false
+_G.BlockMode           = _G.BlockMode           or "Guest 1337"
+_G.AutoBlockFilterMode = _G.AutoBlockFilterMode or "Name filter"
+_G.VortexBlockRange    = _G.VortexBlockRange    or 28
+
+KillerState = KillerState or { isKiller = false }
+local function updateKillerState()
+    local c = LocalPlayer and LocalPlayer.Character
+    KillerState.isKiller = (c and c.Parent and c.Parent.Name == "Killers") or false
+end
+updateKillerState()
+LocalPlayer.CharacterAdded:Connect(updateKillerState)
+task.spawn(function()
+    while true do
+        task.wait(2)
+        updateKillerState()
+    end
+end)
+
+local MISC = { Fullbright = false, InfStamina = false, FOV = 120 }
+local staminaThread
+local MIN_FOV, MAX_FOV = 30, 120
+local FOVValue, FOV_Active = 120, true
+
+function applyFullbright()
+    if not MISC.Fullbright then return end
+    pcall(function()
+        Lighting.Brightness, Lighting.ClockTime = 1.5, 14
+        Lighting.Ambient = Color3.fromRGB(128,128,128)
+        Lighting.OutdoorAmbient = Color3.fromRGB(128,128,128)
+        Lighting.EnvironmentDiffuseScale = 0.5
+        Lighting.EnvironmentSpecularScale = 0.5
+        Lighting.FogEnd, Lighting.FogStart = 1e100, 0
+        Lighting.GlobalShadows = false
+        for _,e in ipairs(Lighting:GetChildren()) do
+            if e:IsA("Atmosphere") or e:IsA("BloomEffect")
+            or e:IsA("ColorCorrectionEffect") or e:IsA("BlurEffect")
+            or e:IsA("SunRaysEffect") or e:IsA("DepthOfFieldEffect") then
+                e:Destroy()
+            end
+        end
+        local mods = ReplicatedStorage:FindFirstChild("Modules")
+        local net  = mods and mods:FindFirstChild("Network")
+        local rf   = net and net:FindFirstChild("RemoteFunction")
+        if rf then pcall(function() rf:InvokeServer("GetCurrentLighting") end) end
+    end)
+end
+
+function setFullbright(on)
+    MISC.Fullbright = on
+    if on then applyFullbright() end
+end
+
+-- Debounced fullbright reapply (was firing per child add without cooldown)
+local _fullbrightQueued = false
+Lighting.ChildAdded:Connect(function()
+    if not MISC.Fullbright or _fullbrightQueued then return end
+    _fullbrightQueued = true
+    task.delay(1.0, function()
+        _fullbrightQueued = false
+        if MISC.Fullbright then applyFullbright() end
+    end)
+end)
+
+function applyInfStamina()
+    pcall(function()
+        local sys = ReplicatedStorage:FindFirstChild("Systems")
+        local chr = sys and sys:FindFirstChild("Character")
+        local gm  = chr and chr:FindFirstChild("Game")
+        local sp  = gm and gm:FindFirstChild("Sprinting")
+        if not sp then return end
+        local m = require(sp)
+        if not m then return end
+        if not m.DefaultsSet and type(m.Init) == "function" then
+            pcall(function() m.Init() end)
+        end
+        m.StaminaLoss, m.StaminaGain, m.MaxStamina = 0, 999, 999
+        m.StaminaLossDisabled = true
+        if m.Stamina and m.Stamina < 999 then m.Stamina = 999 end
+        if type(m.StaminaCap) == "number" then m.StaminaCap = 999 end
+        if m.__staminaChangedEvent then
+            pcall(function() m.__staminaChangedEvent:Fire() end)
+        end
+    end)
+end
+
+function startInfStamina()
+    if staminaThread then return end
+    staminaThread = task.spawn(function()
+        while MISC.InfStamina do
+            applyInfStamina()
+            task.wait(0.3)
+        end
+        staminaThread = nil
+    end)
+end
+
+function stopInfStamina()
+    if staminaThread then
+        pcall(task.cancel, staminaThread)
+        staminaThread = nil
+    end
+end
+
+function setInfStamina(on)
+    MISC.InfStamina = on
+    if on then
+        applyInfStamina()
+        startInfStamina()
+    else
+        stopInfStamina()
+    end
+end
+LocalPlayer.CharacterAdded:Connect(function()
+    task.delay(1.5, function()
+        if MISC.InfStamina then
+            applyInfStamina()
+            if not staminaThread then startInfStamina() end
+        end
+    end)
+end)
+
+function applyFOV()
+    if not FOV_Active then return end
+    local cam = workspace.CurrentCamera
+    if cam and math.abs(cam.FieldOfView - FOVValue) > 0.01 then
+        pcall(function() cam.FieldOfView = FOVValue end)
+    end
+end
+pcall(function() RunService:UnbindFromRenderStep("NS_FOV_BIND") end)
+pcall(function()
+    RunService:BindToRenderStep("NS_FOV_BIND", Enum.RenderPriority.Camera.Value + 1000, applyFOV)
+end)
+-- OPT: removed duplicate Heartbeat + RenderStepped connections; BindToRenderStep is sufficient
+
+function hookCameraFOV(cam)
+    if not cam then return end
+    pcall(function()
+        cam:GetPropertyChangedSignal("FieldOfView"):Connect(function()
+            if FOV_Active and math.abs(cam.FieldOfView - FOVValue) > 0.01 then
+                pcall(function() cam.FieldOfView = FOVValue end)
+            end
+        end)
+    end)
+end
+hookCameraFOV(workspace.CurrentCamera)
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+    hookCameraFOV(workspace.CurrentCamera)
+    applyFOV()
+end)
+
+function setFOV(v)
+    FOVValue = math.clamp(tonumber(v) or 120, MIN_FOV, MAX_FOV)
+    MISC.FOV = FOVValue
+    FOV_Active = true
+    applyFOV()
+end
+
+function resetFOV()
+    setFOV(120)
+end
+
+task.defer(applyFOV)
+
+local LG = { enabled=false, saved={}, destroyed={}, lightSaved={}, terrainSaved={}, conn=nil }
+function lgSaveProp(o, p)
+    if not LG.saved[o] then LG.saved[o] = {} end
+    if LG.saved[o][p] == nil then
+        local ok, v = pcall(function() return o[p] end)
+        if ok then LG.saved[o][p] = v end
+    end
+end
+function lgSaveDestroy(o)
+    if LG.destroyed[o] then return end
+    local parent = o.Parent
+    if not parent then return end
+    local ok, c = pcall(function() return o:Clone() end)
+    if ok and c then LG.destroyed[o] = { Clone = c, Parent = parent } end
+end
+function lgOpt(v)
+    if not LG.enabled then return end
+    if v:IsA("BasePart") then
+        for _,p in ipairs({"CastShadow","Material","Reflectance","BackSurface","BottomSurface","FrontSurface","LeftSurface","RightSurface","TopSurface"}) do
+            lgSaveProp(v, p)
+        end
+        v.CastShadow, v.Material, v.Reflectance = false, Enum.Material.Plastic, 0
+        v.BackSurface, v.BottomSurface = Enum.SurfaceType.SmoothNoOutlines, Enum.SurfaceType.SmoothNoOutlines
+        v.FrontSurface, v.LeftSurface  = Enum.SurfaceType.SmoothNoOutlines, Enum.SurfaceType.SmoothNoOutlines
+        v.RightSurface, v.TopSurface   = Enum.SurfaceType.SmoothNoOutlines, Enum.SurfaceType.SmoothNoOutlines
+    elseif v:IsA("Decal") then
+        lgSaveProp(v,"Transparency"); lgSaveProp(v,"Texture")
+        v.Transparency, v.Texture = 1, ""
+    elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+        lgSaveProp(v,"Lifetime"); v.Lifetime = NumberRange.new(0)
+    elseif v:IsA("ForceField") or v:IsA("Sparkles") or v:IsA("Smoke") or v:IsA("Fire") or v:IsA("Beam") then
+        lgSaveDestroy(v); v:Destroy()
+    end
+end
+function EnableLG()
+    if LG.enabled then return end
+    LG.enabled = true
+    local T = workspace:FindFirstChildWhichIsA("Terrain")
+    if T then
+        LG.terrainSaved = { WaterWaveSize=T.WaterWaveSize, WaterWaveSpeed=T.WaterWaveSpeed, WaterReflectance=T.WaterReflectance, WaterTransparency=T.WaterTransparency }
+        T.WaterWaveSize, T.WaterWaveSpeed, T.WaterReflectance, T.WaterTransparency = 0, 0, 0, 1
+    end
+    LG.lightSaved = { GlobalShadows=Lighting.GlobalShadows, FogEnd=Lighting.FogEnd, FogStart=Lighting.FogStart }
+    Lighting.GlobalShadows, Lighting.FogEnd, Lighting.FogStart = false, 9e9, 9e9
+    pcall(function() settings().Rendering.QualityLevel = 1 end)
+    for _,v in pairs(workspace:GetDescendants()) do pcall(lgOpt, v) end
+    for _,v in pairs(Lighting:GetDescendants()) do
+        if v:IsA("PostEffect") then lgSaveProp(v,"Enabled"); v.Enabled = false end
+    end
+    LG.conn = workspace.DescendantAdded:Connect(function(v)
+        if not LG.enabled then return end
+        task.defer(function() pcall(lgOpt, v) end)
+    end)
+end
+function DisableLG()
+    if not LG.enabled then return end
+    LG.enabled = false
+    if LG.conn then LG.conn:Disconnect(); LG.conn = nil end
+    for o, props in pairs(LG.saved) do
+        if o and o.Parent then
+            for p, v in pairs(props) do pcall(function() o[p] = v end) end
+        end
+    end
+    for _, d in pairs(LG.destroyed) do
+        if d.Clone and d.Parent and d.Parent.Parent then
+            pcall(function() d.Clone.Parent = d.Parent end)
+        end
+    end
+    local T = workspace:FindFirstChildWhichIsA("Terrain")
+    if T then for k, v in pairs(LG.terrainSaved) do pcall(function() T[k] = v end) end end
+    for k, v in pairs(LG.lightSaved) do pcall(function() Lighting[k] = v end) end
+    table.clear(LG.saved); table.clear(LG.destroyed)
+    table.clear(LG.terrainSaved); table.clear(LG.lightSaved)
+end
+
+local cachedRemote
+function getRemote()
+    if cachedRemote and cachedRemote.Parent then return cachedRemote end
+    local ok, r = pcall(function()
+        return ReplicatedStorage:WaitForChild("Modules",10)
+            :WaitForChild("Network",5)
+            :WaitForChild("Network",5)
+            :WaitForChild("RemoteEvent",5)
+    end)
+    if ok and r then cachedRemote = r; return r end
+    local ok2, r2 = pcall(function() return ReplicatedStorage.Modules.Network.Network.RemoteEvent end)
+    if ok2 and r2 then cachedRemote = r2; return r2 end
+    return nil
+end
+task.spawn(function()
+    pcall(getRemote)
+end)
+
+local LP = LocalPlayer
+function IsPlayerKiller()
+    local c = LP and LP.Character
+    if c and c.Parent and c.Parent.Name == "Killers" then return true end
+    return KillerState and KillerState.isKiller == true
+end
+
+_G.BlockAbilityNames = {
+    "PERFORATING","LACERATE","EVISCERATE","CARVING SLASH",
+    "STAB","TAG","SLASH","ENRAGED SLASH",
+    "Slash","Tag","Stab","Carving Slash","Eviscerate","Lacerate",
+    "M1","Basic","Swing","Attack",
+}
+
+function normalizeName(s)
+    if type(s) ~= "string" then return "" end
+    s = s:gsub("(%l)(%u)","%1 %2")
+    s = s:gsub("(%u+)(%u%l)","%1 %2")
+    s = s:lower()
+    s = s:gsub("[^%w]+"," ")
+    s = s:gsub("%s+"," "):gsub("^%s+",""):gsub("%s+$","")
+    return s
+end
+
+local BLOCK_NAME_PATTERNS = {}
+do
+    local seen = {}
+    for _, n in ipairs(_G.BlockAbilityNames) do
+        local nn = normalizeName(n)
+        if nn ~= "" and not seen[nn] then
+            seen[nn] = true
+            table.insert(BLOCK_NAME_PATTERNS, " " .. nn .. " ")
+        end
+    end
+end
+
+function nameMatchesBlock(raw)
+    if type(raw) ~= "string" or raw == "" then return false end
+    local l = " " .. normalizeName(raw) .. " "
+    for _, pat in ipairs(BLOCK_NAME_PATTERNS) do
+        if string.find(l, pat, 1, true) then return true end
+    end
+    return false
+end
+
+function idKey(v)
+    if v == nil then return nil end
+    return tostring(v):match("%d+")
+end
+
+local BLOCK_ANIM_IDS, BLOCK_SOUND_IDS = {}, {}
+
+function extractIds(v, out)
+    out = out or {}
+    local function walk(x, depth)
+        depth = depth or 0
+        if depth > 8 or x == nil then return end
+        local t = type(x)
+        if t == "number" or t == "string" then
+            local k = idKey(x); if k then out[k] = true end
+        elseif t == "table" then
+            if x.AnimationId ~= nil then local k = idKey(x.AnimationId); if k then out[k] = true end end
+            if x.SoundId ~= nil then local k = idKey(x.SoundId); if k then out[k] = true end end
+            if x.Id ~= nil then local k = idKey(x.Id); if k then out[k] = true end end
+            for _,child in pairs(x) do walk(child, depth + 1) end
+        elseif typeof(x) == "Instance" then
+            if x:IsA("Animation") then local k = idKey(x.AnimationId); if k then out[k] = true end
+            elseif x:IsA("Sound") then local k = idKey(x.SoundId); if k then out[k] = true end end
+        end
+    end
+    walk(v, 0)
+    return out
+end
+
+function collectNamedAssets(container, out)
+    if type(container) ~= "table" then return end
+    for key, value in pairs(container) do
+        if type(key) == "string" and nameMatchesBlock(key) then
+            extractIds(value, out)
+        elseif type(value) == "table" then
+            local entryName = value.Name or value.AnimationName or value.AbilityName or value.SoundName
+            if type(entryName) == "string" and nameMatchesBlock(entryName) then
+                extractIds(value, out)
+            elseif type(key) == "number" then
+                extractIds(value, out)
+            end
+        elseif type(key) == "number" then
+            extractIds(value, out)
+        end
+    end
+end
+
+function collectBlockAssets(cfg)
+    if type(cfg) ~= "table" then return end
+    if type(cfg.Animations) == "table" then collectNamedAssets(cfg.Animations, BLOCK_ANIM_IDS) end
+    for _,field in ipairs({"M1","M1s","BasicAttack","BasicAttacks","Melee"}) do
+        if cfg[field] ~= nil then extractIds(cfg[field], BLOCK_ANIM_IDS) end
+    end
+    for _,field in ipairs({"Sounds","Sound","SFX","Sfx","SoundEffects","SoundIds"}) do
+        if type(cfg[field]) == "table" then collectNamedAssets(cfg[field], BLOCK_SOUND_IDS) end
+    end
+end
+
+-- OPT: cache required modules so 20s rescan is cheap
+local _requiredCache = setmetatable({}, { __mode = "k" })
+function loadModuleAssets(mod)
+    if not mod or not mod:IsA("ModuleScript") then return end
+    if _requiredCache[mod] then return end
+    _requiredCache[mod] = true
+    task.spawn(function()
+        local ok, data = pcall(require, mod)
+        if ok and type(data) == "table" then collectBlockAssets(data) end
+    end)
+end
+
+function scanFolderDeep(folder)
+    if not folder then return end
+    for _, cfgName in ipairs({"Config","Behavior","Abilities","Stats"}) do
+        local mod = folder:FindFirstChild(cfgName)
+        if mod then loadModuleAssets(mod) end
+    end
+    for _, child in ipairs(folder:GetChildren()) do
+        if child:IsA("Folder") or child:IsA("Model") then
+            scanFolderDeep(child)
+        elseif child:IsA("ModuleScript") then
+            local n = child.Name
+            if n == "Config" or n == "Behavior" or n == "Abilities" or n == "Stats" then
+                loadModuleAssets(child)
+            end
+        end
+    end
+end
+
+function scanAllKillerAssets()
+    local assets = ReplicatedStorage:FindFirstChild("Assets"); if not assets then return end
+    local killers = assets:FindFirstChild("Killers")
+    if killers then
+        for _, child in ipairs(killers:GetChildren()) do
+            if child:IsA("ModuleScript") then loadModuleAssets(child)
+            elseif child:IsA("Folder") or child:IsA("Model") then scanFolderDeep(child) end
+        end
+    end
+    local skins = assets:FindFirstChild("Skins")
+    local sk = skins and skins:FindFirstChild("Killers")
+    if sk then
+        for _, base in ipairs(sk:GetChildren()) do
+            if base:IsA("Folder") or base:IsA("Model") then scanFolderDeep(base) end
+        end
+    end
+end
+
+scanAllKillerAssets()
+task.spawn(function()
+    while true do
+        task.wait(20)
+        if _G.AutoBlockEnabled then pcall(scanAllKillerAssets) end
+    end
+end)
+
+function blockDistanceOK(killer)
+    local char = LP and LP.Character
+    local my = char and char:FindFirstChild("HumanoidRootPart")
+    local kr = killer and killer:FindFirstChild("HumanoidRootPart")
+    if not my or not kr then return false end
+    return (kr.Position - my.Position).Magnitude <= (_G.VortexBlockRange or 28)
+end
+
+local lastGlobalBlock = 0
+local GLOBAL_BLOCK_COOLDOWN = 0.45
+function fireBlockOnce()
+    local now = os.clock()
+    if now - lastGlobalBlock < GLOBAL_BLOCK_COOLDOWN then return false end
+    local rem = getRemote(); if not rem then return false end
+    local payload
+    if _G.BlockMode == "007n7" then
+        payload = string.char(3, 5, 0, 0, 0) .. "Clone"
+    else
+        payload = string.char(3, 5, 0, 0, 0) .. "Block"
+    end
+    local ok = pcall(function()
+        rem:FireServer("UseActorAbility", { buffer.fromstring(payload) })
+    end)
+    if ok then lastGlobalBlock = now end
+    return ok
+end
+
+local NS_KILLER_HITBOX = {
+    ["CoolKid"]   = { dura=0.35, life=0.12, width=6, length=8,  height=7 },
+    ["Slasher"]   = { dura=0.45, life=0.12, width=6, length=9,  height=7 },
+    ["1x1x1x1"]   = { dura=0.50, life=0.12, width=6, length=9,  height=7 },
+    ["JohnDoe"]   = { dura=0.50, life=0.12, width=6, length=9,  height=7 },
+    ["John Doe"]  = { dura=0.50, life=0.12, width=6, length=9,  height=7 },
+    ["Nosferatu"] = { dura=0.48, life=0.12, width=6, length=9,  height=7 },
+    ["Sixer"]     = { dura=0.48, life=0.12, width=6, length=10, height=7, offset=6.0 },
+    ["Noli"]      = { dura=0.42, life=0.12, width=6, length=9,  height=7 },
+    ["Azure"]     = { dura=0.40, life=0.12, width=6, length=9,  height=7 },
+}
+local NS_DEFAULT_HITBOX = { dura=0.40, life=0.12, width=6, length=9, height=7 }
+
+function NS_getKillerHitbox(killerName)
+    if not killerName then return NS_DEFAULT_HITBOX end
+    for name, val in pairs(NS_KILLER_HITBOX) do
+        if string.find(tostring(killerName), name, 1, true) then return val end
+    end
+    return NS_DEFAULT_HITBOX
+end
+
+function pointInBox(worldPos, boxCF, boxSize)
+    local localPos = boxCF:PointToObjectSpace(worldPos)
+    local half = boxSize * 0.5
+    return math.abs(localPos.X) <= half.X
+       and math.abs(localPos.Y) <= half.Y
+       and math.abs(localPos.Z) <= half.Z
+end
+
+local visualPool = {}
+function getOrCreateVisual(killer, size)
+    local entry = visualPool[killer]
+    if entry and entry.part and entry.part.Parent then return entry end
+    local probe = Instance.new("Part")
+    probe.Name = "AutoBlockHitbox_Frame"
+    probe.Size = size
+    probe.Anchored = true
+    probe.CanCollide = false
+    probe.CanTouch = false
+    probe.CanQuery = false
+    probe.CastShadow = false
+    probe.Material = Enum.Material.ForceField
+    probe.Transparency = 1
+    probe.Parent = workspace
+    local sb = Instance.new("SelectionBox")
+    sb.Adornee = probe
+    sb.LineThickness = 0.05
+    sb.Transparency = 1
+    sb.Parent = probe
+    entry = { part = probe, sb = sb }
+    visualPool[killer] = entry
+    return entry
+end
+
+function destroyVisual(killer)
+    local entry = visualPool[killer]
+    if entry then
+        if entry.part then pcall(function() entry.part:Destroy() end) end
+        visualPool[killer] = nil
+    end
+end
+
+-- OPT: hide visual after use instead of destroy; reuse same Part next trigger
+function hideVisual(killer)
+    local entry = visualPool[killer]
+    if entry and entry.part then
+        pcall(function()
+            entry.part.Transparency = 1
+            entry.sb.Transparency = 1
+        end)
+    end
+end
+
+function NS_makeHitboxAndCheck(killerModel)
+    if IsPlayerKiller() then return end
+    if not killerModel or not killerModel.Parent then return end
+
+    local hbCfg = NS_getKillerHitbox(killerModel.Name)
+    local length = Settings.HitboxLength or hbCfg.length or 9
+    local width  = Settings.HitboxWidth  or hbCfg.width  or 6
+    local height = Settings.HitboxHeight or hbCfg.height or 7
+    local size   = Vector3.new(width, height, length)
+    local dura   = hbCfg.dura or 0.40
+
+    task.spawn(function()
+        local startTime = tick()
+        local blockedOnce = false
+        while tick() - startTime < dura do
+            if IsPlayerKiller() or not killerModel.Parent then break end
+            local ckr = killerModel:FindFirstChild("HumanoidRootPart") or killerModel:FindFirstChild("RootPart")
+            if not ckr then break end
+
+            local myChar = LP and LP.Character
+            local myRoot = myChar and myChar:FindFirstChild("HumanoidRootPart")
+            if not myRoot then break end
+
+            local boxCF = ckr.CFrame * CFrame.new(0, 0, -(length * 0.5))
+
+            local playerInBox = pointInBox(myRoot.Position, boxCF, size)
+            if not playerInBox and myChar then
+                for _, partName in ipairs({"UpperTorso","Torso","Head","LowerTorso"}) do
+                    local p = myChar:FindFirstChild(partName)
+                    if p and p:IsA("BasePart") and pointInBox(p.Position, boxCF, size) then
+                        playerInBox = true; break
+                    end
+                end
+            end
+
+            if Settings.ShowHitboxVisual then
+                local vis = getOrCreateVisual(killerModel, size)
+                vis.part.Size = size
+                vis.part.CFrame = boxCF
+                vis.part.Color = playerInBox
+                    and Color3.fromRGB(40,255,80)
+                    or  Color3.fromRGB(255,40,40)
+                vis.part.Transparency = Settings.HitboxTransparency or 0.45
+                vis.sb.Color3 = vis.part.Color
+                vis.sb.Transparency = Settings.OutlineTransparency or 0.4
+            end
+
+            if playerInBox and not blockedOnce then
+                if fireBlockOnce() then blockedOnce = true end
+            end
+
+            RunService.Heartbeat:Wait()
+        end
+        hideVisual(killerModel)
+        local c = LP and LP.Character
+        local h = c and c:FindFirstChildOfClass("Humanoid")
+        if h and not (GH_Aimbot and GH_Aimbot.ActiveLock and GH_Aimbot.ActiveLock.IsActive) then
+            pcall(function() h.AutoRotate = true end)
+        end
+    end)
+end
+
+local lastBoxFire = setmetatable({}, { __mode = "k" })
+local activeBox   = setmetatable({}, { __mode = "k" })
+function createBlockBox(killer)
+    if not killer or not killer.Parent then return end
+    if IsPlayerKiller() then return end
+    if not _G.AutoBlockEnabled then return end
+    if (_G.AutoBlockFilterMode or "Name filter") ~= "Name filter" then return end
+    if activeBox[killer] then return end
+    local now = os.clock()
+    if now - (lastBoxFire[killer] or 0) < 0.35 then return end
+    if now - lastGlobalBlock < GLOBAL_BLOCK_COOLDOWN then return end
+    lastBoxFire[killer] = now
+    activeBox[killer] = true
+    task.spawn(function()
+        NS_makeHitboxAndCheck(killer)
+        task.wait(0.55)
+        activeBox[killer] = nil
+    end)
+end
+
+local blockHookedKillers = setmetatable({}, { __mode = "k" })
+local killerConns        = setmetatable({}, { __mode = "k" })
+
+function disconnectKiller(killer)
+    local list = killerConns[killer]
+    if list then
+        for _, c in ipairs(list) do pcall(function() c:Disconnect() end) end
+        killerConns[killer] = nil
+    end
+    blockHookedKillers[killer] = nil
+    pcall(destroyVisual, killer)
+end
+
+function addConn(killer, conn)
+    local list = killerConns[killer]
+    if not list then list = {}; killerConns[killer] = list end
+    list[#list + 1] = conn
+end
+
+function tryTrigger(killer, reason)
+    if not _G.AutoBlockEnabled or IsPlayerKiller() then return end
+    if not blockDistanceOK(killer) then return end
+    createBlockBox(killer)
+end
+
+function tryHookAnimator(killer, animator)
+    if not animator or not animator:IsA("Animator") then return end
+    if animator:GetAttribute("DoeyAB_Hooked") then return end
+    animator:SetAttribute("DoeyAB_Hooked", true)
+    addConn(killer, animator.AnimationPlayed:Connect(function(track)
+        if not _G.AutoBlockEnabled or IsPlayerKiller() then return end
+        local anim = track and track.Animation
+        local id = idKey(anim and anim.AnimationId)
+        local matched = false
+        if id and BLOCK_ANIM_IDS[id] then matched = true end
+        if track and nameMatchesBlock(track.Name) then matched = true end
+        if anim and nameMatchesBlock(anim.Name) then matched = true end
+        if matched and id then BLOCK_ANIM_IDS[id] = true end
+        if not matched then return end
+        tryTrigger(killer, "anim:" .. tostring(track and track.Name))
+    end))
+end
+
+function hookSound(killer, s)
+    if not s:IsA("Sound") then return end
+    if s:GetAttribute("DoeyAB_Hooked") then return end
+    s:SetAttribute("DoeyAB_Hooked", true)
+    local function check()
+        if not _G.AutoBlockEnabled or IsPlayerKiller() then return end
+        local sid = idKey(s.SoundId)
+        local matched = false
+        if sid and BLOCK_SOUND_IDS[sid] then matched = true end
+        if nameMatchesBlock(s.Name) then
+            matched = true
+            if sid then BLOCK_SOUND_IDS[sid] = true end
+        end
+        if not matched then return end
+        tryTrigger(killer, "sound:" .. tostring(s.Name))
+    end
+    addConn(killer, s.Played:Connect(check))
+    addConn(killer, s:GetPropertyChangedSignal("Playing"):Connect(function()
+        if s.Playing then check() end
+    end))
+    if s.IsPlaying or s.Playing then task.defer(check) end
+end
+
+function onAbilityAttrChanged(killer, attrName)
+    if not _G.AutoBlockEnabled or IsPlayerKiller() then return end
+    local ok, val = pcall(function() return killer:GetAttribute(attrName) end)
+    if ok and type(val) == "string" and nameMatchesBlock(val) then
+        tryTrigger(killer, "attr:" .. attrName .. "=" .. val); return
+    end
+    if attrName == "AbilityLastUsed" or type(val) == "number" then
+        for _, a in ipairs({"AbilityName","LastAbility","CurrentAbility","LastAbilityName","Ability","CurrentAttack","AbilityUsed"}) do
+            local ok2, v2 = pcall(function() return killer:GetAttribute(a) end)
+            if ok2 and type(v2) == "string" and nameMatchesBlock(v2) then
+                tryTrigger(killer, "attrScan:" .. a .. "=" .. v2); return
+            end
+        end
+    end
+end
+
+function hookKillerFiltered(killer)
+    if not killer or not killer:IsA("Model") then return end
+    if killer == (LP and LP.Character) then return end
+    if blockHookedKillers[killer] then return end
+    blockHookedKillers[killer] = true
+
+    local hum = killer:FindFirstChildOfClass("Humanoid")
+    if hum then
+        local animator = hum:FindFirstChildOfClass("Animator")
+        if animator then tryHookAnimator(killer, animator) end
+    end
+
+    for _, d in ipairs(killer:GetDescendants()) do
+        if d:IsA("Sound") then hookSound(killer, d)
+        elseif d:IsA("Animator") then tryHookAnimator(killer, d) end
+    end
+
+    addConn(killer, killer.DescendantAdded:Connect(function(d)
+        if d:IsA("Sound") then hookSound(killer, d)
+        elseif d:IsA("Animator") then tryHookAnimator(killer, d)
+        elseif d:IsA("Humanoid") then
+            local a = d:FindFirstChildOfClass("Animator")
+            if a then tryHookAnimator(killer, a) end
+            addConn(killer, d.ChildAdded:Connect(function(c)
+                if c:IsA("Animator") then tryHookAnimator(killer, c) end
+            end))
+        end
+    end))
+
+    local lastAbilityToken = killer:GetAttribute("AbilityLastUsed")
+    addConn(killer, killer:GetAttributeChangedSignal("AbilityLastUsed"):Connect(function()
+        local cur = killer:GetAttribute("AbilityLastUsed")
+        if cur == lastAbilityToken then return end
+        lastAbilityToken = cur
+        onAbilityAttrChanged(killer, "AbilityLastUsed")
+    end))
+
+    for _, attr in ipairs({"AbilityName","LastAbility","CurrentAbility","LastAbilityName","AbilityUsed","Ability","CurrentAttack"}) do
+        addConn(killer, killer:GetAttributeChangedSignal(attr):Connect(function()
+            onAbilityAttrChanged(killer, attr)
+        end))
+    end
+
+    addConn(killer, killer.Destroying:Connect(function() disconnectKiller(killer) end))
+    addConn(killer, killer.AncestryChanged:Connect(function(_, parent)
+        if not parent then disconnectKiller(killer) end
+    end))
+end
+
+-- BUG FIX: killer-hooking loop can now restart when AutoBlock is re-enabled
+local _killerHookRunning = false
+local _killerHookLoop = nil
+local function startKillerHookLoop()
+    if _killerHookLoop then return end
+    _killerHookRunning = true
+    _killerHookLoop = task.spawn(function()
+        while _killerHookRunning do
+            task.wait(0.5)
+            if _G.AutoBlockEnabled and (_G.AutoBlockFilterMode or "Name filter") == "Name filter" and not IsPlayerKiller() then
+                local pf = workspace:FindFirstChild("Players")
+                local kf = pf and pf:FindFirstChild("Killers")
+                if not kf then kf = workspace:FindFirstChild("Killers") end
+                if kf then
+                    for _, k in ipairs(kf:GetChildren()) do
+                        if k:IsA("Model") and k ~= (LP and LP.Character) then
+                            pcall(hookKillerFiltered, k)
+                        end
+                    end
+                end
+            end
+        end
+        _killerHookLoop = nil
+    end)
+end
+
+function StopABDetect()
+    _killerHookRunning = false
+    for k in pairs(blockHookedKillers) do disconnectKiller(k) end
+    for k in pairs(visualPool) do pcall(destroyVisual, k) end
+end
+
+function SyncABDetect()
+    if _G.AutoBlockEnabled then
+        pcall(scanAllKillerAssets)
+        startKillerHookLoop()
+    end
+end
+
+function setAutoBlock(on)
+    _G.AutoBlockEnabled = on
+    Settings.AutoBlock = on
+    if on then SyncABDetect() else StopABDetect() end
+end
+
+GH_Aimbot = {
+    ActiveLock = { IsActive=false, Target=nil, StartTime=0, Mode="", Track=nil },
+    AnimationData = {
+        Guest1337 = {}, Shedlekey = {},
+        TwoTime   = { ["100725497418533"]=true },
+        Chance    = {},
+        Pizza     = { ["114155003741146"]=true },
+        JaneDoe   = {},
+    },
+    AimbotValues = {
+        Guest1337 = { Enabled=false, Distance=50, LockDuration=1.3, Prediction=0 },
+        Shedlekey = { Enabled=false, Distance=29, LockDuration=1.2, Prediction=0 },
+        TwoTime   = { Enabled=false, Distance=29, LockDuration=0.9, Prediction=0 },
+        Chance    = { Enabled=false, LockDuration=1.5, Prediction=3, FreezeChar=false, Delay=0.3 },
+        Pizza     = { Enabled=false, Distance=50, LockDuration=1.2, Prediction=0, TargetMode="Nearest One" },
+        JaneDoe   = { Enabled=false, Distance=50, LockDuration=1.1, Prediction=0 },
+    },
+    Selected = {}, ActiveAnimLookup = {}, LastFinishedTrack = nil,
+    OriginalWalkSpeed = nil, GlobalMode = "Character Lock",
+    _renderConn = nil, _built = false,
+}
+
+function GH_Aimbot_BuildAnimData()
+    local Assets = ReplicatedStorage:FindFirstChild("Assets"); if not Assets then return end
+    local folders = {}
+    local survivors = Assets:FindFirstChild("Survivors")
+    if survivors then table.insert(folders, survivors) end
+    local skins = Assets:FindFirstChild("Skins")
+    local skinSurv = skins and skins:FindFirstChild("Survivors")
+    if skinSurv then table.insert(folders, skinSurv) end
+    for _, folder in ipairs(folders) do
+        for _, d in ipairs(folder:GetDescendants()) do
+            if d:IsA("ModuleScript") and d.Name == "Config" then
+                local ok, res = pcall(require, d)
+                if ok and type(res) == "table" and type(res.Animations) == "table" then
+                    local a = res.Animations
+                    local function addTo(char, animId)
+                        if animId then
+                            local m = tostring(animId):match("%d+")
+                            if m then GH_Aimbot.AnimationData[char][m] = true end
+                        end
+                    end
+                    addTo("Guest1337", a.Punch); addTo("Guest1337", a.ParryPunch)
+                    addTo("Shedlekey", a.Slash)
+                    addTo("JaneDoe",   a.Axe)
+                    addTo("Chance",    a.AimGun)
+                end
+            end
+        end
+    end
+end
+
+function GH_Aimbot_RebuildLookup()
+    local lookup = {}
+    if not GH_Aimbot.Selected or #GH_Aimbot.Selected == 0 then
+        GH_Aimbot.ActiveAnimLookup = {}; return
+    end
+    for char, data in pairs(GH_Aimbot.AnimationData) do
+        if GH_Aimbot.AimbotValues[char] and GH_Aimbot.AimbotValues[char].Enabled then
+            for id in pairs(data) do lookup[id] = char end
+        end
+    end
+    GH_Aimbot.ActiveAnimLookup = lookup
+end
+
+function GH_Aimbot_ApplySelection()
+    for _, v in pairs(GH_Aimbot.AimbotValues) do v.Enabled = false end
+    if Settings.GlobalAimbotEnabled and GH_Aimbot.Selected and #GH_Aimbot.Selected > 0 then
+        for _, name in ipairs(GH_Aimbot.Selected) do
+            if GH_Aimbot.AimbotValues[name] then GH_Aimbot.AimbotValues[name].Enabled = true end
+        end
+    end
+    GH_Aimbot_RebuildLookup()
+end
+
+function GH_Aimbot_GetNearestKiller(maxDist)
+    local p = workspace:FindFirstChild("Players")
+    local folder = p and p:FindFirstChild("Killers")
+    local char = LocalPlayer.Character
+    local myRoot = char and char:FindFirstChild("HumanoidRootPart")
+    if not folder or not myRoot then return nil end
+    local best, bd = nil, maxDist
+    for _, k in ipairs(folder:GetChildren()) do
+        local kr = k:FindFirstChild("HumanoidRootPart")
+        local kh = k:FindFirstChildOfClass("Humanoid")
+        if kr and kh and kh.Health > 0 then
+            local d = (kr.Position - myRoot.Position).Magnitude
+            if d <= bd then bd = d; best = k end
+        end
+    end
+    return best
+end
+
+function GH_Aimbot_GetNearestSurvivor(maxDist, mode)
+    local p = workspace:FindFirstChild("Players")
+    local folder = p and p:FindFirstChild("Survivors")
+    local char = LocalPlayer.Character
+    local myRoot = char and char:FindFirstChild("HumanoidRootPart")
+    if not folder or not myRoot then return nil end
+    local best, bd = nil, (mode == "Lowest HP") and math.huge or maxDist
+    for _, s in ipairs(folder:GetChildren()) do
+        if s ~= char then
+            local sr = s:FindFirstChild("HumanoidRootPart")
+            local sh = s:FindFirstChildOfClass("Humanoid")
+            if sr and sh and sh.Health > 0 then
+                local d = (sr.Position - myRoot.Position).Magnitude
+                if d <= maxDist then
+                    if mode == "Lowest HP" then
+                        if sh.Health < bd then bd = sh.Health; best = s end
+                    else
+                        if d <= bd then bd = d; best = s end
+                    end
+                end
+            end
+        end
+    end
+    return best
+end
+
+function GH_Aimbot_FreezeChar(char, freeze)
+    local hum = char and char:FindFirstChildOfClass("Humanoid"); if not hum then return end
+    if freeze then
+        GH_Aimbot.OriginalWalkSpeed = GH_Aimbot.OriginalWalkSpeed or hum.WalkSpeed
+        hum.WalkSpeed = 0
+    elseif GH_Aimbot.OriginalWalkSpeed then
+        hum.WalkSpeed = GH_Aimbot.OriginalWalkSpeed
+        GH_Aimbot.OriginalWalkSpeed = nil
+    else
+        hum.WalkSpeed = 16
+    end
+end
+
+function GH_Aimbot_CheckAnimations()
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not hum or next(GH_Aimbot.ActiveAnimLookup) == nil then return nil, nil end
+    for _, track in ipairs(hum:GetPlayingAnimationTracks()) do
+        if track ~= GH_Aimbot.LastFinishedTrack and track.IsPlaying then
+            local id = tostring(track.Animation.AnimationId or ""):match("%d+")
+            local cn = id and GH_Aimbot.ActiveAnimLookup[id]
+            if cn then return cn, track end
+        end
+    end
+    return nil, nil
+end
+
+function GH_Aimbot_Start()
+    if GH_Aimbot._built then
+        GH_Aimbot.AimbotValues.Chance.FreezeChar = Settings.AimbotGH_Chance_FreezeChar
+        GH_Aimbot.AimbotValues.Chance.Delay        = Settings.AimbotGH_Chance_Delay or 0.3
+        GH_Aimbot.AimbotValues.Chance.LockDuration = Settings.AimbotGH_LockDuration_Chance or 1.5
+        GH_Aimbot.AimbotValues.Chance.Prediction   = Settings.AimbotGH_Prediction_Chance or 3
+        GH_Aimbot_ApplySelection()
+        return
+    end
+    GH_Aimbot._built = true
+    GH_Aimbot_BuildAnimData()
+    GH_Aimbot.AimbotValues.Chance.FreezeChar = Settings.AimbotGH_Chance_FreezeChar
+    GH_Aimbot.AimbotValues.Chance.Delay      = Settings.AimbotGH_Chance_Delay or 0.3
+    GH_Aimbot.AimbotValues.Chance.LockDuration = Settings.AimbotGH_LockDuration_Chance or 1.5
+    GH_Aimbot.AimbotValues.Chance.Prediction = Settings.AimbotGH_Prediction_Chance or 3
+    GH_Aimbot.GlobalMode = Settings.GlobalAimbotMode
+    GH_Aimbot_ApplySelection()
+
+    local _frame, _cachedChar, _cachedTrack, _chancePending = 0, nil, nil, false
+    GH_Aimbot._renderConn = RunService.RenderStepped:Connect(function()
+        if not GH_Aimbot.Selected or #GH_Aimbot.Selected == 0 then return end
+        if GH_Aimbot.LastFinishedTrack and not GH_Aimbot.LastFinishedTrack.IsPlaying then
+            GH_Aimbot.LastFinishedTrack = nil
+        end
+        if next(GH_Aimbot.ActiveAnimLookup) == nil
+           and not GH_Aimbot.ActiveLock.IsActive and not _chancePending then return end
+        local char = LocalPlayer.Character
+        local myRoot = char and char:FindFirstChild("HumanoidRootPart")
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not myRoot then return end
+
+        if not GH_Aimbot.ActiveLock.IsActive then
+            if hum and hum.AutoRotate == false and not _chancePending then hum.AutoRotate = true end
+            _frame = _frame + 1
+            if _frame >= 3 then _frame = 0; _cachedChar, _cachedTrack = GH_Aimbot_CheckAnimations() end
+            if _cachedChar and _cachedTrack and not _chancePending then
+                local v = GH_Aimbot.AimbotValues[_cachedChar]
+                local target = nil
+                if _cachedChar == "Pizza" then
+                    target = GH_Aimbot_GetNearestSurvivor(v.Distance, v.TargetMode or "Nearest One")
+                elseif _cachedChar == "Chance" then
+                    target = GH_Aimbot_GetNearestKiller(9999)
+                else
+                    local useMax = (_cachedChar == "Guest1337" or _cachedChar == "JaneDoe")
+                    target = GH_Aimbot_GetNearestKiller(useMax and 9999 or v.Distance)
+                end
+                if target then
+                    local modeName, trackRef = _cachedChar, _cachedTrack
+                    _cachedChar, _cachedTrack = nil, nil
+                    local function activateLock(tgt, mode, track)
+                        if not GH_Aimbot._built then return end
+                        if GH_Aimbot.ActiveLock.IsActive then return end
+                        if not tgt or not tgt.Parent then return end
+                        GH_Aimbot.ActiveLock.IsActive  = true
+                        GH_Aimbot.ActiveLock.Target    = tgt
+                        GH_Aimbot.ActiveLock.StartTime = tick()
+                        GH_Aimbot.ActiveLock.Mode      = mode
+                        GH_Aimbot.ActiveLock.Track     = track
+                        local c = LocalPlayer.Character
+                        local h = c and c:FindFirstChildOfClass("Humanoid")
+                        if h then h.AutoRotate = false end
+                        if mode == "Chance" and GH_Aimbot.AimbotValues.Chance.FreezeChar then
+                            pcall(GH_Aimbot_FreezeChar, c, true)
+                        end
+                    end
+                    if modeName == "Chance" then
+                        local delay = tonumber(Settings.AimbotGH_Chance_Delay)
+                                   or tonumber(v and v.Delay) or 0
+                        GH_Aimbot.AimbotValues.Chance.Delay = delay
+                        if delay > 0 then
+                            _chancePending = true
+                            task.delay(delay, function()
+                                _chancePending = false
+                                activateLock(target, modeName, trackRef)
+                            end)
+                        else
+                            activateLock(target, modeName, trackRef)
+                        end
+                    else
+                        activateLock(target, modeName, trackRef)
+                    end
+                end
+            end
+            return
+        end
+
+        local mode = GH_Aimbot.ActiveLock.Mode
+        local v = GH_Aimbot.AimbotValues[mode]
+        local elapsed = tick() - GH_Aimbot.ActiveLock.StartTime
+        local tgt = GH_Aimbot.ActiveLock.Target
+        local tgtRoot = tgt and tgt:FindFirstChild("HumanoidRootPart")
+        local tgtHum  = tgt and tgt:FindFirstChildOfClass("Humanoid")
+        if elapsed > v.LockDuration or not tgtRoot or (tgtHum and tgtHum.Health <= 0) then
+            GH_Aimbot.LastFinishedTrack = GH_Aimbot.ActiveLock.Track
+            GH_Aimbot.ActiveLock.IsActive = false
+            GH_Aimbot.ActiveLock.Target   = nil
+            GH_Aimbot.ActiveLock.Track    = nil
+            if mode == "Chance" and v.FreezeChar then GH_Aimbot_FreezeChar(char, false) end
+            if hum then hum.AutoRotate = true end
+            return
+        end
+        local pos    = tgtRoot.Position
+        local aimPos = pos
+        local pred   = v.Prediction or 0
+        if pred > 0 and tgtHum and tgtHum.MoveDirection.Magnitude > 0 then
+            aimPos = pos + tgtHum.MoveDirection.Unit * pred
+        end
+        local gm = GH_Aimbot.GlobalMode
+        local cf = CFrame.lookAt(myRoot.Position, Vector3.new(aimPos.X, myRoot.Position.Y, aimPos.Z))
+        local function applyLock()
+            if mode == "Chance" then
+                myRoot.CFrame = cf
+            elseif (pos - myRoot.Position).Magnitude < 6 then
+                myRoot.CFrame = cf
+            else
+                myRoot.CFrame = myRoot.CFrame:Lerp(cf, 0.65)
+            end
+        end
+        if gm == "Char + Cam Lock" then
+            applyLock()
+            local cam = workspace.CurrentCamera
+            if cam then cam.CFrame = cam.CFrame:Lerp(CFrame.lookAt(cam.CFrame.Position, aimPos), 0.75) end
+        else
+            applyLock()
+        end
+    end)
+end
+
+function GH_Aimbot_Stop()
+    GH_Aimbot.ActiveLock.IsActive = false
+    if GH_Aimbot._renderConn then
+        pcall(function() GH_Aimbot._renderConn:Disconnect() end)
+        GH_Aimbot._renderConn = nil
+    end
+    local char = LocalPlayer.Character
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then pcall(function() hum.AutoRotate = true; hum.WalkSpeed = 16 end) end
+    GH_Aimbot._built = false
+end
+
+HDT = { enabled=false, speed=40, delay=0.05, duration=0.6, debounce=false, lastDamage=0 }
+local HDT_BIND = "HDT_MoveBind"
+local HDT_ANIMS = {
+    ["72722244508749"]=true, ["96959123077498"]=true,
+    ["95802026624883"]=true, ["140671644163156"]=true,
+    ["100926346851492"]=true,
+}
+local HDT_WC, HDT_CH, HDT_RT, HDT_CA
+
+function HDT_NearestKiller()
+    local kf = workspace:FindFirstChild("Players") and workspace.Players:FindFirstChild("Killers")
+    if not kf then return nil end
+    local c = LocalPlayer.Character
+    local mr = c and c:FindFirstChild("HumanoidRootPart"); if not mr then return nil end
+    local best, bd = nil, math.huge
+    for _, k in ipairs(kf:GetChildren()) do
+        if k:IsA("Model") then
+            local kr = k:FindFirstChild("HumanoidRootPart")
+            if kr then
+                local d = (kr.Position - mr.Position).Magnitude
+                if d < bd then best, bd = k, d end
+            end
+        end
+    end
+    return best
+end
+
+function HDT_Dash(km)
+    if HDT.debounce or not km or not km.Parent then return end
+    local c = LocalPlayer.Character; if not c then return end
+    local hrp = c:FindFirstChild("HumanoidRootPart")
+    local h = c:FindFirstChildOfClass("Humanoid")
+    if not hrp or not h then return end
+    local kr = km:FindFirstChild("HumanoidRootPart") or km.PrimaryPart
+    if not kr then return end
+    if (kr.Position - hrp.Position).Magnitude < 2.5 then return end
+    HDT.debounce = true
+    local oWS, oAR = h.WalkSpeed, h.AutoRotate
+    h.WalkSpeed, h.AutoRotate = 40, true
+    local st = tick()
+    pcall(function() RunService:UnbindFromRenderStep(HDT_BIND) end)
+    RunService:BindToRenderStep(HDT_BIND, Enum.RenderPriority.Last.Value + 1, function()
+        if not HDT.debounce then
+            pcall(function() RunService:UnbindFromRenderStep(HDT_BIND) end); return
+        end
+        if not c.Parent or not km.Parent or not h.Parent then HDT.debounce = false; return end
+        local t = km:FindFirstChild("HumanoidRootPart")
+        if not t then HDT.debounce = false; return end
+        local flat = Vector3.new(t.Position.X - hrp.Position.X, 0, t.Position.Z - hrp.Position.Z)
+        if flat.Magnitude <= 2 then HDT.debounce = false; return end
+        h.WalkSpeed = 40
+        h:Move(flat.Unit, false)
+        if tick() - st > HDT.duration then HDT.debounce = false end
+    end)
+    local hb
+    hb = RunService.Heartbeat:Connect(function()
+        if not HDT.debounce then if hb then hb:Disconnect() end; return end
+        if h and h.Parent then h.WalkSpeed = 40 end
+    end)
+    task.delay(HDT.duration + 0.2, function()
+        if HDT.debounce then HDT.debounce = false end
+    end)
+    task.spawn(function()
+        while HDT.debounce do task.wait() end
+        pcall(function() RunService:UnbindFromRenderStep(HDT_BIND) end)
+        if hb and hb.Connected then hb:Disconnect() end
+        if h and h.Parent then
+            pcall(function()
+                h:Move(Vector3.new(0,0,0), false)
+                h.WalkSpeed = oWS
+                h.AutoRotate = oAR
+            end)
+        end
+    end)
+end
+
+function HDT_OnAnim(track)
+    if not HDT.enabled or HDT.debounce
+       or (KillerState and KillerState.isKiller)
+       or tick() - HDT.lastDamage < 0.2 then return end
+    local id
+    pcall(function()
+        id = tostring(track.Animation and track.Animation.AnimationId or ""):match("%d+")
+    end)
+    if not id or not HDT_ANIMS[id] then return end
+    local k = HDT_NearestKiller(); if not k then return end
+    if HDT.delay > 0 then
+        task.delay(HDT.delay, function() if HDT.enabled and not HDT.debounce then HDT_Dash(k) end end)
+    else
+        HDT_Dash(k)
+    end
+end
+
+function HDT_TryAttach()
+    local c = LocalPlayer.Character; if not c then return end
+    local h = c:FindFirstChildOfClass("Humanoid"); if not h then return end
+    local an = h:FindFirstChildOfClass("Animator"); if not an then return end
+    if HDT_CA == an and HDT_WC and HDT_WC.Connected then return end
+    if HDT_WC then pcall(function() HDT_WC:Disconnect() end); HDT_WC = nil end
+    HDT_CA = an
+    HDT_WC = an.AnimationPlayed:Connect(function(track) pcall(HDT_OnAnim, track) end)
+end
+
+function HDT_StartWatcher()
+    if not HDT.enabled then return end
+    HDT_TryAttach()
+    if not HDT_CH then
+        HDT_CH = LocalPlayer.CharacterAdded:Connect(function()
+            task.wait(0.3); if HDT.enabled then HDT_TryAttach() end
+            task.wait(1);   if HDT.enabled then HDT_TryAttach() end
+        end)
+    end
+    if not HDT_RT then
+        HDT_RT = task.spawn(function()
+            while HDT.enabled do
+                if not HDT_WC or not HDT_WC.Connected then HDT_TryAttach() end
+                task.wait(0.5)
+            end
+            HDT_RT = nil
+        end)
+    end
+end
+
+function HDT_StopWatcher()
+    HDT.enabled = false
+    if HDT_WC then pcall(function() HDT_WC:Disconnect() end); HDT_WC = nil end
+    if HDT_CH then pcall(function() HDT_CH:Disconnect() end); HDT_CH = nil end
+    if HDT_RT then pcall(task.cancel, HDT_RT); HDT_RT = nil end
+    HDT_CA = nil; HDT.debounce = false
+    pcall(function() RunService:UnbindFromRenderStep(HDT_BIND) end)
+end
+
+-- OPT: weak table so dead character refs don't leak
+local HDT_DMG_TRACKED = setmetatable({}, { __mode = "k" })
+function HDT_TrackDMG(c)
+    if not c or HDT_DMG_TRACKED[c] then return end
+    HDT_DMG_TRACKED[c] = true
+    local h = c:FindFirstChildOfClass("Humanoid")
+    if not h then
+        task.spawn(function()
+            local hh = c:WaitForChild("Humanoid", 5)
+            if hh then
+                local prev = hh.Health
+                hh.HealthChanged:Connect(function(n)
+                    if n < prev then HDT.lastDamage = tick() end
+                    prev = n
+                end)
+            end
+        end)
+        return
+    end
+    local prev = h.Health
+    h.HealthChanged:Connect(function(n)
+        if n < prev then HDT.lastDamage = tick() end
+        prev = n
+    end)
+end
+if LocalPlayer.Character then HDT_TrackDMG(LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(function(c) task.wait(0.5); HDT_TrackDMG(c) end)
+
+_SilentAimDusekkarEnabled = false
+_DusekkarHookInstalled    = false
+local DUSEKKAR_ANIM_IDS = {
+    ["rbxassetid://121353303159875"]=true,
+    ["rbxassetid://107120030929069"]=true,
+    ["rbxassetid://118933622288262"]=true,
+    ["rbxassetid://77894750279891"] =true,
+}
+
+function GetGHNetworkObjects()
+    local M = ReplicatedStorage:FindFirstChild("Modules"); if not M then return nil, nil end
+    local N = M:FindFirstChild("Network"); if not N then return nil, nil end
+    local N2 = N:FindFirstChild("Network"); if not N2 then return nil, nil end
+    return N2:FindFirstChild("RemoteEvent"), N2:FindFirstChild("RemoteFunction")
+end
+
+function IsDusekkarAnimPlaying()
+    local char = LocalPlayer.Character; if not char then return false end
+    local hum = char:FindFirstChildOfClass("Humanoid"); if not hum then return false end
+    local an = hum:FindFirstChildOfClass("Animator"); if not an then return false end
+    for _, track in ipairs(an:GetPlayingAnimationTracks()) do
+        if track and track.Animation and DUSEKKAR_ANIM_IDS[track.Animation.AnimationId] then
+            if track.TimePosition <= 1.7 then return true end
+        end
+    end
+    return false
+end
+
+function EnsureDusekkarHook()
+    if _DusekkarHookInstalled then return end
+    local _, RF = GetGHNetworkObjects(); if not RF then return end
+    if not getcallbackvalue or not hookfunction then return end
+    _DusekkarHookInstalled = true
+    local ok = pcall(function()
+        local orig
+        orig = hookfunction(getcallbackvalue(RF, "OnClientInvoke"), function(...)
+            local args = table.pack(...)
+            if args[1] == "GetMousePosition" and _SilentAimDusekkarEnabled then
+                if IsDusekkarAnimPlaying() then
+                    local char = LocalPlayer.Character
+                    local myRoot = char and char:FindFirstChild("HumanoidRootPart")
+                    local targetFolder
+                    if Settings.DusekkarTargetMode == "Survivor" then
+                        targetFolder = workspace:FindFirstChild("Players")
+                            and workspace.Players:FindFirstChild("Survivors")
+                    else
+                        targetFolder = workspace:FindFirstChild("Players")
+                            and workspace.Players:FindFirstChild("Killers")
+                    end
+                    if myRoot and targetFolder then
+                        local nearest, nd = nil, math.huge
+                        for _, k in ipairs(targetFolder:GetChildren()) do
+                            if k:IsA("Model") and k ~= char then
+                                local kr = k:FindFirstChild("HumanoidRootPart")
+                                local kh = k:FindFirstChildOfClass("Humanoid")
+                                if kr and kh and kh.Health > 0 then
+                                    local d = (kr.Position - myRoot.Position).Magnitude
+                                    if d < nd then nd = d; nearest = k end
+                                end
+                            end
+                        end
+                        if nearest then
+                            local kh = nearest:FindFirstChildOfClass("Humanoid")
+                            local kr = nearest:FindFirstChild("HumanoidRootPart")
+                            if kr then
+                                local pos = kr.Position
+                                local predictVal = math.clamp(tonumber(Settings.DusekkarPredict) or 0.5, 0, 5)
+                                if kh and kh.MoveDirection.Magnitude > 0.05 and predictVal > 0 then
+                                    pos = pos + kh.MoveDirection.Unit * predictVal
+                                end
+                                return pos
+                            end
+                        end
+                    end
+                end
+            end
+            local unpackFn = table.unpack or unpack
+            return orig(unpackFn(args, 1, args.n))
+        end)
+    end)
+    if not ok then _DusekkarHookInstalled = false end
+end
+
+local VeerState = { atRunning=false, atMonitors={}, atConn=nil, atRetry=nil }
+function VeerGetSprintBtn()
+    local ui = LocalPlayer:FindFirstChild("PlayerGui"); if not ui then return nil end
+    local m = ui:FindFirstChild("MainUI"); if not m then return nil end
+    return m:FindFirstChild("SprintingButton", true)
+end
+function VeerTriggerSprint()
+    pcall(function()
+        local btn = VeerGetSprintBtn(); if not btn then return end
+        if getconnections and btn.MouseButton1Down then
+            for _, c in pairs(getconnections(btn.MouseButton1Down)) do
+                pcall(function() c.Function() end); return
+            end
+        end
+        pcall(function() btn:Activate() end)
+    end)
+end
+function VeerATGetFolder()
+    local a = ReplicatedStorage:FindFirstChild("Assets"); if not a then return nil end
+    local s = a:FindFirstChild("Survivors"); if not s then return nil end
+    local v = s:FindFirstChild("Veeronica"); if not v then return nil end
+    return v:FindFirstChild("Behavior")
+end
+function VeerATMonitor(h)
+    if not h or VeerState.atMonitors[h] then return end
+    local conns, prev = {}, false
+    local function check()
+        if not VeerState.atRunning then return end
+        if not h.Parent then
+            for _, c in ipairs(conns) do pcall(function() c:Disconnect() end) end
+            VeerState.atMonitors[h] = nil; return
+        end
+        local ad = h.Adornee; local ch = LocalPlayer.Character
+        local cur = (ad and ch and (ad == ch or ad:IsDescendantOf(ch))) and true or false
+        if cur and not prev then pcall(VeerTriggerSprint) end
+        prev = cur
+    end
+    pcall(function() table.insert(conns, h:GetPropertyChangedSignal("Adornee"):Connect(check)) end)
+    pcall(function() table.insert(conns, h.AncestryChanged:Connect(check)) end)
+    VeerState.atMonitors[h] = true
+    task.spawn(check)
+end
+function VeerATAttach(f)
+    if not f then return false end
+    for _, o in ipairs(f:GetDescendants()) do
+        if o:IsA("Highlight") then pcall(VeerATMonitor, o) end
+    end
+    VeerState.atConn = f.DescendantAdded:Connect(function(c)
+        if c:IsA("Highlight") then pcall(VeerATMonitor, c) end
+    end)
+    return true
+end
+function VeerATStart()
+    if VeerState.atRunning then return end
+    VeerState.atRunning = true
+    if VeerATAttach(VeerATGetFolder()) then return end
+    VeerState.atRetry = task.spawn(function()
+        while VeerState.atRunning do
+            task.wait(3)
+            if VeerATAttach(VeerATGetFolder()) then break end
+        end
+    end)
+end
+function VeerATStop()
+    if not VeerState.atRunning then return end
+    VeerState.atRunning = false
+    if VeerState.atConn then VeerState.atConn:Disconnect(); VeerState.atConn = nil end
+    if VeerState.atRetry then pcall(task.cancel, VeerState.atRetry); VeerState.atRetry = nil end
+    VeerState.atMonitors = {}
+end
+
+local ShadAutoSlash = { Enabled=false, Delay=0.1, Distance=10, Thread=nil }
+function ShadAutoSlash_FUNC()
+    if ShadAutoSlash.Thread then task.cancel(ShadAutoSlash.Thread) end
+    if not ShadAutoSlash.Enabled then return end
+    ShadAutoSlash.Thread = task.spawn(function()
+        while ShadAutoSlash.Enabled do
+            task.wait(ShadAutoSlash.Delay)
+            local char = LocalPlayer.Character
+            local hum  = char and char:FindFirstChildOfClass("Humanoid")
+            local root = char and char:FindFirstChild("HumanoidRootPart")
+            if char and hum and hum.Health > 0 and root and char.Name == "Shedletsky" then
+                local closest, minDist = nil, ShadAutoSlash.Distance
+                for _, k in ipairs(killersFolder:GetChildren()) do
+                    local kr = k:FindFirstChild("HumanoidRootPart")
+                    local kh = k:FindFirstChildOfClass("Humanoid")
+                    if kr and kh and kh.Health > 0 then
+                        local d = (kr.Position - root.Position).Magnitude
+                        if d < minDist then minDist = d; closest = k end
+                    end
+                end
+                if closest then
+                    local remote = getRemote()
+                    if remote then
+                        pcall(function() remote:FireServer("UseActorAbility", {"Slash"}) end)
+                    end
+                end
+            end
+        end
+    end)
+end
+
+local ESP_CFG = {
+    EspGen=false, EspKiller=false, EspSurv=false,
+    EspItem=false, EspGear=false, EspCd=false,
+    OutlineOnly=false, NoOutline=false,
+    killerColor    = Color3.fromRGB(255, 0, 0),
+    survivorColor  = Color3.fromRGB(0, 0, 255),
+    generatorColor = Color3.fromRGB(221, 51, 255),
+    itemColor      = Color3.fromRGB(0, 255, 255),
+    gearColor      = Color3.fromRGB(255, 165, 0),
+}
+local ESP_LP, ESP_Cache, ESP_GearCache, ESP_GenRounds = LocalPlayer, {}, {}, {}
+
+function ESP_Drop(m)
+    local d = ESP_Cache[m]
+    if d then
+        pcall(function() if d.hl then d.hl:Destroy() end end)
+        pcall(function() if d.bb then d.bb:Destroy() end end)
+        ESP_Cache[m] = nil
+    end
+end
+
+function ESP_Make(m, c, tf, root)
+    if not m or not m.Parent then return nil end
+    local cached = ESP_Cache[m]
+    if cached then
+        if cached.hl then cached.hl.FillColor = c; cached.hl.OutlineColor = c end
+        return cached
+    end
+    local ok, d = pcall(function()
+        local hl = Instance.new("Highlight")
+        hl.Name = "Sys_ESP_HL"; hl.Adornee = m
+        hl.FillColor, hl.OutlineColor = c, c
+        hl.FillTransparency    = ESP_CFG.OutlineOnly and 1 or 0.7
+        hl.OutlineTransparency = ESP_CFG.NoOutline  and 1 or 0
+        hl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop; hl.Parent = m
+        local r = root or m:FindFirstChild("HumanoidRootPart")
+            or m:FindFirstChild("ItemRoot")
+            or m:FindFirstChild("Main")
+            or m.PrimaryPart
+            or (m:IsA("BasePart") and m)
+            or m:FindFirstChildWhichIsA("BasePart", true)
+        local bb, lbl
+        if r then
+            bb = Instance.new("BillboardGui")
+            bb.Name = "Sys_ESP_BB"; bb.Adornee = r
+            bb.Size = UDim2.new(0, 220, 0, 30); bb.StudsOffset = Vector3.new(0, 3, 0)
+            bb.AlwaysOnTop = true; bb.Parent = r
+            lbl = Instance.new("TextLabel", bb)
+            lbl.Size = UDim2.new(1,0,1,0); lbl.BackgroundTransparency = 1
+            lbl.TextColor3 = c; lbl.TextStrokeTransparency = 0
+            lbl.TextStrokeColor3 = Color3.fromRGB(0,0,0); lbl.TextSize = 12
+            lbl.Font = Enum.Font.GothamBold
+        end
+        return { hl=hl, bb=bb, lbl=lbl, textFunc=tf, color=c, root=r }
+    end)
+    if ok and d then ESP_Cache[m] = d; return d end
+    return nil
+end
+
+-- OPT: cache Map reference; re-resolve only if invalid
+local _cachedMap
+function ESP_GetMap()
+    if _cachedMap and _cachedMap.Parent then return _cachedMap end
+    local _m = workspace:FindFirstChild("Map")
+    local _ig = _m and _m:FindFirstChild("Ingame")
+    _cachedMap = _ig and _ig:FindFirstChild("Map")
+    return _cachedMap
+end
+function ESP_UpdateGens()
+    local _gm = ESP_GetMap()
+    if not _gm then ESP_GenRounds = {}; return end
+    local _g = {}
+    for _, _o in ipairs(_gm:GetChildren()) do
+        if _o.Name == "Generator" then table.insert(_g, _o) end
+    end
+    ESP_GenRounds = _g
+end
+-- OPT: only scan generators when EspGen is on
+task.spawn(function()
+    while true do
+        task.wait(1.0)
+        if ESP_CFG.EspGen then pcall(ESP_UpdateGens) end
+    end
+end)
+
+function ESP_CheckGear(prompt)
+    if not prompt:IsA("ProximityPrompt") then return false end
+    local action = (prompt.ActionText or ""):lower()
+    local obj    = (prompt.ObjectText or ""):lower()
+    return action:find("gear") or obj:find("gear") or action:find("齿轮") or obj:find("齿轮")
+end
+function ESP_RegisterGear(prompt)
+    if not ESP_CheckGear(prompt) then return end
+    local part = prompt.Parent
+    if part and part:IsA("Attachment") then part = part.Parent end
+    if part and part:IsA("BasePart") then
+        local model = part:FindFirstAncestorOfClass("Model") or part
+        ESP_GearCache[model] = { part=part, prompt=prompt }
+    end
+end
+
+-- OPT: single DescendantAdded listener; only register gear when EspGear is on
+local espItemModels = setmetatable({}, { __mode = "k" })
+local function isEspItem(o)
+    if not (o:IsA("Model") or o:IsA("Tool")) then return false end
+    local n = o.Name:lower()
+    return n:find("medkit") or n:find("bloxy") or n:find("cola")
+end
+
+workspace.DescendantAdded:Connect(function(inst)
+    if inst:IsA("ProximityPrompt") then
+        if ESP_CFG.EspGear then task.defer(ESP_RegisterGear, inst) end
+    elseif isEspItem(inst) then
+        espItemModels[inst] = true
+    end
+end)
+
+-- OPT: one-time scan for gear + items at startup (replaces per-loop GetDescendants)
+task.spawn(function()
+    task.wait(2)
+    pcall(function()
+        for _, inst in ipairs(workspace:GetDescendants()) do
+            if inst:IsA("ProximityPrompt") then pcall(ESP_RegisterGear, inst) end
+        end
+    end)
+    pcall(function()
+        local map = workspace:FindFirstChild("Map")
+        if map then
+            for _, o in ipairs(map:GetDescendants()) do
+                if isEspItem(o) then espItemModels[o] = true end
+            end
+        end
+        for _, o in ipairs(workspace:GetChildren()) do
+            if isEspItem(o) then espItemModels[o] = true end
+        end
+    end)
+end)
+
+-- OPT: 1.0s loop, item ESP uses tracked set (no more map:GetDescendants every tick)
+task.spawn(function()
+    while true do
+        task.wait(1.0)
+        pcall(function()
+            for m in pairs(ESP_Cache) do if not m or not m.Parent then ESP_Drop(m) end end
+        end)
+        local am = {}
+        if ESP_CFG.EspGen then
+            pcall(function()
+                for _, g in ipairs(ESP_GenRounds) do
+                    if g and g.Parent and g:FindFirstChild("Main") then
+                        am[g] = { color=ESP_CFG.generatorColor, text=function()
+                            local p = g:FindFirstChild("Progress") and g.Progress.Value or 0
+                            return string.format("Generator %d%%", p)
+                        end }
+                    end
+                end
+            end)
+        end
+        local pf = workspace:FindFirstChild("Players")
+        if pf then
+            local kf = pf:FindFirstChild("Killers")
+            local sf = pf:FindFirstChild("Survivors")
+            if kf and ESP_CFG.EspKiller then
+                pcall(function()
+                    for _, m in ipairs(kf:GetChildren()) do
+                        if m:IsA("Model") and m ~= ESP_LP.Character then
+                            am[m] = { color=ESP_CFG.killerColor, text=function()
+                                local h = m:FindFirstChildOfClass("Humanoid")
+                                return m.Name .. (h and string.format(" HP:%d", math.floor(h.Health)) or "")
+                            end }
+                        end
+                    end
+                end)
+            end
+            if sf and ESP_CFG.EspSurv then
+                pcall(function()
+                    for _, m in ipairs(sf:GetChildren()) do
+                        if m:IsA("Model") and m ~= ESP_LP.Character then
+                            am[m] = { color=ESP_CFG.survivorColor, text=function()
+                                local h = m:FindFirstChildOfClass("Humanoid")
+                                return m.Name .. (h and string.format(" HP:%d", math.floor(h.Health)) or "")
+                            end }
+                        end
+                    end
+                end)
+            end
+        end
+        if ESP_CFG.EspItem then
+            pcall(function()
+                for o in pairs(espItemModels) do
+                    if not o.Parent then
+                        espItemModels[o] = nil
+                    else
+                        am[o] = { color=ESP_CFG.itemColor, text=function()
+                            local nn = o.Name:lower()
+                            if nn:find("medkit") then return "Medkit"
+                            elseif nn:find("bloxy") or nn:find("cola") then return "Cola"
+                            else return o.Name end
+                        end }
+                    end
+                end
+            end)
+        end
+        if ESP_CFG.EspGear then
+            pcall(function()
+                for model, data in pairs(ESP_GearCache) do
+                    if not model.Parent or not data.part.Parent then
+                        ESP_GearCache[model] = nil
+                        ESP_Drop(model)
+                    else
+                        am[model] = { color=ESP_CFG.gearColor, text=function() return "Gear" end, customRoot=data.part }
+                    end
+                end
+            end)
+        end
+        pcall(function()
+            for m, i in pairs(am) do
+                local d = ESP_Make(m, i.color, i.text, i.customRoot)
+                if d then
+                    if d.hl then
+                        d.hl.FillColor, d.hl.OutlineColor = i.color, i.color
+                        d.hl.FillTransparency    = ESP_CFG.OutlineOnly and 1 or 0.7
+                        d.hl.OutlineTransparency = ESP_CFG.NoOutline  and 1 or 0
+                    end
+                    if d.lbl then
+                        d.lbl.TextColor3 = i.color
+                        pcall(function() d.lbl.Text = i.text() end)
+                    end
+                end
+            end
+            for m in pairs(ESP_Cache) do if not am[m] then ESP_Drop(m) end end
+        end)
+    end
+end)
+
+local CONFIG = {
+    AutoPunch = false, AutoPunchAccuracy = 80,
+    PunchAimbot = false, Prediction = 0.3, AimbotRange = 100, DepthOffset = 0,
+    VoidRushControl = false, NoliTurnMult = 1000, NoliTurnSpeed = 10000,
+    DEBUG = true, AutoCoinFlip = false,
+    Shoot_Aim_helper = false,
+    Shoot_Aim_helper_method = "HumanoidRoot Lock",
+    Shoot_Aim_helper_look_loock = 1.6,
+    Shoot_360_Spin = false,
+}
+
+function log(msg)
+    if CONFIG.DEBUG then
+        warn("[PS] " .. tostring(msg))
+    end
+end
+
+local LocalCharacter, LocalHumanoid, LocalRoot, SpeedMultipliers, FOVMultipliers
+local isPunching = false
+local _punchAnimIds = {
+    ["87259391926321"]=true,["99100240941590"]=true,["72685103823181"]=true,["81905101227053"]=true,
+    ["113936304594883"]=true,["140703210927645"]=true,["136007065400978"]=true,["129843313690921"]=true,
+    ["86709774283672"]=true,["108807732150251"]=true,["138040001965654"]=true,["86096387000557"]=true,
+    ["119850211147676"]=true,["131696603025265"]=true,["119462383658044"]=true,["116618003477002"]=true,
+    ["133491532453922"]=true,["76649505662612"]=true,["71190646367497"]=true,["72182155407310"]=true,
+    ["82605295530067"]=true,["138407964761603"]=true,["133292581373127"]=true,["116427323741607"]=true,
+    ["90970641235403"]=true,["87716278630738"]=true,["82036084568393"]=true,["138936949998619"]=true,
+    ["78440860685556"]=true,["123825742002486"]=true,["125854302746190"]=true,["132298811847315"]=true,
+    ["135209101640984"]=true,["18568553101"]=true,["423041300"]=true,["423041325"]=true,["423041356"]=true,
+    ["81114852524420"]=true,["82772022662025"]=true,["108911997126897"]=true,["117216912143451"]=true,
+    ["82137285150006"]=true,["102808968188291"]=true,["116616310968045"]=true,["117828699507982"]=true,
+}
+
+function GetClosestKiller(Distance)
+    Distance = Distance or 55
+    local SK, SD
+    for _, v in ipairs(killersFolder:GetChildren()) do
+        local kh = v:FindFirstChildOfClass("Humanoid")
+        if Players:GetPlayerFromCharacter(v) and LocalRoot
+        and v:FindFirstChild("HumanoidRootPart")
+        and kh and kh.Health > 0 then
+            local d = (v.HumanoidRootPart.Position - LocalRoot.Position).Magnitude
+            if d < Distance then Distance = d; SK = v; SD = d end
+        end
+    end
+    return SK, SD
+end
+
+function FirePunch()
+    local re = getRemote()
+    if re then
+        pcall(function()
+            re:FireServer("UseActorAbility", { buffer.fromstring(string.char(3,5,0,0,0) .. "Punch") })
+        end)
+    end
+end
+
+function setupPunchAimbot(character)
+    if not character then return end
+    local hum = character:WaitForChild("Humanoid", 5); if not hum then return end
+    local animator = hum:FindFirstChildOfClass("Animator"); if not animator then return end
+    animator.AnimationPlayed:Connect(function(track)
+        if not CONFIG.PunchAimbot then return end
+        local animId = track.Animation and track.Animation.AnimationId:match("%d+")
+        if animId and _punchAnimIds[animId] then
+            local killer = GetClosestKiller(50)
+            if killer and killer:FindFirstChild("HumanoidRootPart") and LocalRoot then
+                local krp = killer.HumanoidRootPart.Position
+                local myPos = LocalRoot.Position
+                LocalRoot.CFrame = CFrame.new(myPos, Vector3.new(krp.X, myPos.Y, krp.Z))
+                if LocalHumanoid then LocalHumanoid.AutoRotate = true end
+            end
+        end
+    end)
+end
+
+function SetupGodsakenPunch(character)
+    LocalCharacter = character
+    LocalHumanoid = character:WaitForChild("Humanoid", 5)
+    LocalRoot = character:WaitForChild("HumanoidRootPart", 5)
+    SpeedMultipliers = character:WaitForChild("SpeedMultipliers", 5)
+    FOVMultipliers   = character:WaitForChild("FOVMultipliers", 5)
+    if not LocalHumanoid then return end
+    setupPunchAimbot(character)
+    LocalCharacter:GetAttributeChangedSignal("TimesHit"):Connect(function()
+        if not CONFIG.AutoPunch or isPunching then return end
+        if SpeedMultipliers and SpeedMultipliers:FindFirstChild("GuestBlocking")
+        and LocalHumanoid:GetAttribute("Overheal") ~= nil
+        and LocalHumanoid:GetAttribute("Overheal") >= 10 then
+            local TK = GetClosestKiller()
+            if not TK or not TK:FindFirstChild("HumanoidRootPart") then return end
+            isPunching = true
+            task.spawn(function()
+                task.wait(0.08)
+                LocalCharacter:SetAttribute("DisableShiftLockMovement", true)
+                FirePunch()
+                local Timeout = workspace.DistributedGameTime + 1.25
+                local CT, SV
+                CT = RunService.RenderStepped:Connect(function()
+                    local CK = GetClosestKiller()
+                    if not CK or not CK:FindFirstChild("HumanoidRootPart") then return end
+                    local KRP = CK.HumanoidRootPart.Position
+                    local SP = Vector3.new(KRP.X, LocalRoot.Position.Y, KRP.Z)
+                    local TCF = CFrame.new(LocalRoot.Position, SP)
+                    LocalRoot.CFrame = LocalRoot.CFrame:Lerp(TCF, 0.5)
+                    if not SV then
+                        LocalRoot.Velocity = TCF.LookVector * 32
+                        SV = LocalRoot.Velocity
+                    else
+                        SV = LocalRoot.Velocity:Lerp(SV or LocalRoot.Velocity, CONFIG.AutoPunchAccuracy/100)
+                        LocalRoot.Velocity = SV
+                    end
+                end)
+                repeat task.wait(0.1)
+                until (FOVMultipliers and FOVMultipliers:FindFirstChild("HitRegistered"))
+                   or (SpeedMultipliers and not SpeedMultipliers:FindFirstChild("PunchAbility"))
+                   or workspace.DistributedGameTime > Timeout
+                CT:Disconnect()
+                task.wait(0.2)
+                LocalCharacter:SetAttribute("DisableShiftLockMovement", false)
+                isPunching = false
+            end)
+        end
+    end)
+end
+if LocalPlayer.Character then SetupGodsakenPunch(LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(SetupGodsakenPunch)
+
+function ApplyVoidRushControl()
+    if not CONFIG.VoidRushControl then return end
+    pcall(function()
+        local Assets = ReplicatedStorage:FindFirstChild("Assets"); if not Assets then return end
+        local K = Assets:FindFirstChild("Killers"); if not K then return end
+        local N = K:FindFirstChild("Noli"); if not N then return end
+        local cfg = N:FindFirstChild("Config"); if not cfg then return end
+        local NC = require(cfg)
+        if NC then
+            for k in pairs(NC) do
+                if type(k) == "string" then
+                    if k:find("InitialTurnMult") then NC[k] = CONFIG.NoliTurnMult end
+                    if k:find("TurnSpeed") then NC[k] = CONFIG.NoliTurnSpeed end
+                end
+            end
+            log("VoidRush Noli applied")
+        end
+    end)
+end
+function setVoidRushControl(on)
+    CONFIG.VoidRushControl = on
+    if on then ApplyVoidRushControl() end
+end
+LocalPlayer.CharacterAdded:Connect(function()
+    task.delay(1.5, function() if CONFIG.VoidRushControl then ApplyVoidRushControl() end end)
+end)
+task.spawn(function() while true do task.wait(2); if CONFIG.VoidRushControl then ApplyVoidRushControl() end end end)
+
+local TARGET_ANIMATION_ID = "100725497418533"
+local DASHSTAB_ANIM_ID     = "89448354637442"
+local bsEnabled, bsAutoStuds, bsDetectPing, bsMoreDirect = false, false, false, false
+local bsMoreDirectRN, bsMoreDirectEnd, bsDistCheck = false, false, false
+local bsDistCheckStuds, bsStartDelay, bsDuration = 7, 0.05, 0.2
+local bsBehindStuds, bsAutoStandStuds, bsAutoRunStuds = 4, 5.5, 3.4
+local bsDashstabEnabled, bsDsStartDelay = false, 0.1
+local bsRunning, bsDoitmate, bsSpeed = false, false, nil
+
+function refreshBsSpeed()
+    if LocalPlayer.Character then
+        local sm = LocalPlayer.Character:FindFirstChild("SpeedMultipliers")
+        if sm then bsSpeed = sm:FindFirstChild("Sprinting") end
+    end
+end
+refreshBsSpeed()
+LocalPlayer.CharacterAdded:Connect(function() task.wait(0.5); refreshBsSpeed() end)
+
+function getFirstValidKillerAB()
+    local pf = workspace:FindFirstChild("Players"); if not pf then return nil end
+    local kf = pf:FindFirstChild("Killers"); if not kf then return nil end
+    for _, inst in ipairs(kf:GetDescendants()) do
+        if inst:IsA("Model") then
+            local hum = inst:FindFirstChildOfClass("Humanoid")
+            local hrp = inst:FindFirstChild("HumanoidRootPart")
+            if hum and hrp and hum.Health > 0 then return inst end
+        end
+    end
+    return nil
+end
+
+function getPingAB()
+    local ok, val = pcall(function()
+        return game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValue()
+    end)
+    if ok and val then return val end
+    local ok2, val2 = pcall(function() return LocalPlayer:GetNetworkPing() * 1000 end)
+    if ok2 and val2 then return val2 end
+    return 20
+end
+
+function runPlaceSequence()
+    if not bsEnabled or bsRunning then return end
+    bsRunning = true
+    local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    task.wait(bsStartDelay)
+    if not char.Parent then bsRunning = false; return end
+    local place = Instance.new("Part")
+    place.Name, place.Size, place.Transparency = "place", Vector3.new(2,2,2), 0
+    place.CanCollide, place.Anchored = false, true
+    place.Parent = char
+    local oldPP = char.PrimaryPart
+    local oldSpeed = bsSpeed and bsSpeed.Value or 16
+    if bsMoreDirect then bsMoreDirectRN = true; task.wait(0.01); bsMoreDirectRN = false end
+    local st = os.clock()
+    while os.clock() - st < bsDuration do
+        if not char.Parent or not place.Parent or not bsEnabled then break end
+        if bsSpeed then bsSpeed.Value = 0 end
+        bsDoitmate = true
+        RunService.PreRender:Wait()
+    end
+    if place and place.Parent then place:Destroy() end
+    if char and char.Parent then char.PrimaryPart = oldPP end
+    if bsSpeed then bsSpeed.Value = oldSpeed end
+    bsDoitmate = false
+    if bsMoreDirect then
+        bsMoreDirectRN = true; task.wait(0.01); bsMoreDirectEnd = true
+        bsMoreDirectRN = false; task.wait(0.01); bsMoreDirectEnd = false
+    end
+    bsRunning = false
+end
+
+function runDashstabSequence()
+    if not bsDashstabEnabled or bsRunning then return end
+    bsRunning = true
+    local char = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    task.wait(bsDsStartDelay)
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if not char.Parent or not hrp then bsRunning = false; return end
+    local place = Instance.new("Part")
+    place.Name, place.Size, place.Transparency = "place", Vector3.new(2,2,2), 0
+    place.CanCollide, place.Anchored = false, true
+    place.Parent = char
+    local oldPP = char.PrimaryPart
+    local oldSpeed = bsSpeed and bsSpeed.Value or 16
+    if bsMoreDirect then bsMoreDirectRN = true; task.wait(0.01); bsMoreDirectRN = false end
+    local st = os.clock()
+    while os.clock() - st < bsDuration do
+        if not char.Parent or not place.Parent or not bsDashstabEnabled then break end
+        if bsSpeed then bsSpeed.Value = 0 end
+        bsDoitmate = true
+        RunService.PreRender:Wait()
+    end
+    if bsSpeed then bsSpeed.Value = oldSpeed end
+    bsDoitmate = false
+    if bsMoreDirect then
+        bsMoreDirectRN = true; task.wait(0.001); bsMoreDirectEnd = true
+        bsMoreDirectRN = false; task.wait(0.001); bsMoreDirectEnd = false
+    end
+    if place and place.Parent then place:Destroy() end
+    if char and char.Parent then char.PrimaryPart = oldPP end
+    bsRunning = false
+end
+
+pcall(function()
+    local NetworkModuleAB = require(ReplicatedStorage:WaitForChild("Modules"):WaitForChild("Network"):WaitForChild("Network"))
+    local CharReplicationAB = require(ReplicatedStorage:WaitForChild("Systems"):WaitForChild("Player"):WaitForChild("Game"):WaitForChild("CharacterReplication"))
+    if hookfunction then
+        local oldFire
+        local unpackFn = table.unpack or unpack
+        oldFire = hookfunction(NetworkModuleAB.FireServerConnection, function(self, connectionName, eventType, ...)
+            local args = { ... }
+            if connectionName == "UpdateCharacterPosition" then
+                local char = LocalPlayer.Character
+                local hrp = char and char:FindFirstChild("HumanoidRootPart")
+                local killer = getFirstValidKillerAB()
+                if killer and hrp then
+                    local kHrp = killer:FindFirstChild("HumanoidRootPart")
+                    if kHrp then
+                        local tCF  = kHrp.CFrame * CFrame.new(0, 0, bsBehindStuds)
+                        local tDir = hrp.CFrame * CFrame.new(0, -90000, 0)
+                        local tEnd = hrp.CFrame * CFrame.new(0, 0, 0)
+                        if bsMoreDirectRN then
+                            args[1] = CharReplicationAB.Serialize(tDir, hrp.AssemblyLinearVelocity)
+                        elseif bsMoreDirectEnd then
+                            args[1] = CharReplicationAB.Serialize(tEnd, hrp.AssemblyLinearVelocity)
+                        elseif bsDoitmate then
+                            args[1] = CharReplicationAB.Serialize(tCF, hrp.AssemblyLinearVelocity)
+                        end
+                    end
+                end
+            end
+            return oldFire(self, connectionName, eventType, unpackFn(args))
+        end)
+    end
+end)
+
+function checkDistAB(h1, h2, range)
+    if not h1 or not h2 then return false end
+    return (h1.Position - h2.Position).Magnitude <= range
+end
+function hookCharAB(character)
+    local hum = character:WaitForChild("Humanoid")
+    local animator = hum:FindFirstChild("Animator"); if not animator then return end
+    animator.AnimationPlayed:Connect(function(track)
+        if not track or not track.Animation then return end
+        local killer = getFirstValidKillerAB(); if not killer then return end
+        local id = tostring(track.Animation.AnimationId or ""):gsub("%D", "")
+        if (id == TARGET_ANIMATION_ID or id == "106086955212611") and bsEnabled then
+            if bsDistCheck and not checkDistAB(character.HumanoidRootPart, killer.HumanoidRootPart, bsDistCheckStuds) then return end
+            task.spawn(runPlaceSequence)
+        elseif (id == DASHSTAB_ANIM_ID or id == "107640065977686") and bsDashstabEnabled then
+            if bsDistCheck and not checkDistAB(character.HumanoidRootPart, killer.HumanoidRootPart, bsDistCheckStuds) then return end
+            task.spawn(runDashstabSequence)
+        end
+    end)
+end
+if LocalPlayer.Character then hookCharAB(LocalPlayer.Character) end
+LocalPlayer.CharacterAdded:Connect(hookCharAB)
+
+local lastK, lastKPos, smoothSpd = nil, nil, 0
+RunService.Heartbeat:Connect(function(dt)
+    if not bsAutoStuds then lastK = nil; smoothSpd = 0; return end
+    local killer = getFirstValidKillerAB()
+    if killer then
+        local kHrp = killer:FindFirstChild("HumanoidRootPart")
+        if kHrp then
+            local curPos = kHrp.Position
+            local rawSpd = 0
+            if lastK == killer and lastKPos then
+                local hd = Vector3.new(curPos.X,0,curPos.Z) - Vector3.new(lastKPos.X,0,lastKPos.Z)
+                rawSpd = hd.Magnitude / dt
+            end
+            lastK, lastKPos = killer, curPos
+            smoothSpd = smoothSpd + (rawSpd - smoothSpd) * math.min(dt*15, 1)
+            local fs = math.clamp(smoothSpd, 0, 30)
+            local sRun = bsAutoRunStuds
+            if bsDetectPing then
+                local ping = math.max(getPingAB(), 20)
+                sRun = math.max(bsAutoRunStuds - ((ping - 20) / 100) * 1.5, 1.0)
+            end
+            local slope = (bsAutoStandStuds - sRun) / 26.0
+            bsBehindStuds = bsAutoStandStuds - (fs * slope)
+        else lastK = nil end
+    else lastK = nil; smoothSpd = 0 end
+end)
+
+local autoCoinFlipThread
+function SetupAutoCoinFlip()
+    if autoCoinFlipThread then task.cancel(autoCoinFlipThread); autoCoinFlipThread = nil end
+    if not CONFIG.AutoCoinFlip then return end
+    local isChance, charges = false, nil
+    local function startLoop()
+        if autoCoinFlipThread then task.cancel(autoCoinFlipThread) end
+        autoCoinFlipThread = task.spawn(function()
+            while task.wait(1.85) do
+                if CONFIG.AutoCoinFlip and isChance and charges and charges.Text ~= "3" then
+                    pcall(function()
+                        local re = getRemote()
+                        if not re then return end
+                        local coinPayload = string.char(3, 8, 0, 0, 0) .. "CoinFlip"
+                        re:FireServer("UseActorAbility", { buffer.fromstring(coinPayload) })
+                    end)
+                end
+            end
+        end)
+    end
+    if LocalPlayer.Character and LocalPlayer.Character.Name == "Chance" then
+        isChance = true
+        pcall(function()
+            charges = LocalPlayer.PlayerGui.MainUI.AbilityContainer.Shoot.Charges
+        end)
+        startLoop()
+    end
+    LocalPlayer.CharacterAdded:Connect(function(character)
+        isChance = false
+        if autoCoinFlipThread then task.cancel(autoCoinFlipThread); autoCoinFlipThread = nil end
+        if character.Name == "Chance" then
+            isChance = true
+            task.wait(2)
+            pcall(function()
+                charges = Players:GetPlayerFromCharacter(character).PlayerGui.MainUI.AbilityContainer.Shoot.Charges
+            end)
+            startLoop()
+        end
+    end)
+end
+
+local shootConn1, shootConn2, shootConn3
+function SetupShootAimHelper()
+    local animIds = {}
+    pcall(function()
+        local assets = ReplicatedStorage:FindFirstChild("Assets")
+        if assets then
+            local config = require(assets.Survivors.Chance.Config)
+            if config and config.Animations then table.insert(animIds, config.Animations.AimGun) end
+            local chanceSkins = assets.Skins.Survivors:FindFirstChild("Chance")
+            if chanceSkins then
+                for _, child in pairs(chanceSkins:GetChildren()) do
+                    if child:FindFirstChild("Config") then
+                        local skinConfig = require(child.Config)
+                        if skinConfig and skinConfig.Animations then table.insert(animIds, skinConfig.Animations.AimGun) end
+                    end
+                end
+            end
+        end
+    end)
+    if shootConn1 then shootConn1:Disconnect(); shootConn1 = nil end
+    if shootConn2 then shootConn2:Disconnect(); shootConn2 = nil end
+    if shootConn3 then shootConn3:Disconnect(); shootConn3 = nil end
+    if not CONFIG.Shoot_Aim_helper then return end
+
+    local function hookCharacter()
+        local humanoid = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid")
+        if humanoid then
+            shootConn1 = humanoid.AnimationPlayed:Connect(function(track)
+                if track.Animation and table.find(animIds, track.Animation.AnimationId) then
+                    task.spawn(function()
+                        local char = LocalPlayer.Character
+                        local hrp = char and char:FindFirstChild("HumanoidRootPart"); if not hrp then return end
+                        local target, closest = nil, math.huge
+                        for _, model in ipairs(killersFolder:GetChildren()) do
+                            if model ~= char and model:IsA("Model") and model:FindFirstChild("HumanoidRootPart") then
+                                local hum = model:FindFirstChildOfClass("Humanoid")
+                                if hum and hum.Health > 0 then
+                                    local d = (model.HumanoidRootPart.Position - hrp.Position).Magnitude
+                                    if d < closest then closest = d; target = model end
+                                end
+                            end
+                        end
+                        if target then
+                            local startTime = tick()
+                            local originalAutoRotate = humanoid.AutoRotate
+                            humanoid.AutoRotate = false
+                            if CONFIG.Shoot_360_Spin then
+                                local spinThread = task.spawn(function()
+                                    while tick() - startTime < CONFIG.Shoot_Aim_helper_look_loock do
+                                        hrp.CFrame = hrp.CFrame * CFrame.Angles(0, math.rad(45), 0)
+                                        RunService.RenderStepped:Wait()
+                                    end
+                                end)
+                                task.wait(CONFIG.Shoot_Aim_helper_look_loock)
+                                if spinThread then task.cancel(spinThread) end
+                            end
+                            local aimThread = task.spawn(function()
+                                while tick() - startTime < CONFIG.Shoot_Aim_helper_look_loock do
+                                    if target and target.Parent and target:FindFirstChild("HumanoidRootPart") then
+                                        local tHrp = target.HumanoidRootPart
+                                        local dir = (tHrp.Position - hrp.Position).Unit
+                                        hrp.CFrame = CFrame.lookAt(hrp.Position, hrp.Position + Vector3.new(dir.X, 0, dir.Z))
+                                        if CONFIG.Shoot_Aim_helper_method == "HumanoidRoot Lock + Camera Lock" then
+                                            Camera.CFrame = CFrame.lookAt(Camera.CFrame.Position, tHrp.Position)
+                                        end
+                                    end
+                                    RunService.RenderStepped:Wait()
+                                end
+                            end)
+                            task.wait(CONFIG.Shoot_Aim_helper_look_loock)
+                            if aimThread then task.cancel(aimThread) end
+                            humanoid.AutoRotate = originalAutoRotate
+                        end
+                    end)
+                end
+            end)
+        end
+    end
+    hookCharacter()
+    shootConn2 = LocalPlayer.CharacterAdded:Connect(function() task.wait(1); hookCharacter() end)
+    shootConn3 = LocalPlayer.CharacterRemoving:Connect(function()
+        if shootConn1 then shootConn1:Disconnect(); shootConn1 = nil end
+    end)
+end
+
+-- ============================================================
+-- ROSE UI (Updated with sections + Emerald default + bigger)
+-- ============================================================
+local W, H = 720, 440
+local CENTER = UDim2.fromScale(0.5, 0.5)
+local THEMES = {}
+local function theme(name, accent, row, deep, bg)
+    THEMES[name] = {accent = accent, row = row, deep = deep, bg = bg}
+end
+local rgb = Color3.fromRGB
+theme("Rose", rgb(215, 35, 80), rgb(42, 26, 36), rgb(12, 8, 12), rgb(20, 11, 17))
+theme("Ocean", rgb(30, 135, 220), rgb(22, 34, 50), rgb(7, 11, 18), rgb(11, 18, 29))
+theme("Emerald", rgb(25, 165, 105), rgb(21, 42, 34), rgb(7, 14, 11), rgb(10, 23, 18))
+theme("Violet", rgb(140, 80, 230), rgb(35, 27, 54), rgb(11, 8, 19), rgb(19, 13, 31))
+theme("Gold", rgb(200, 145, 25), rgb(48, 39, 21), rgb(15, 12, 6), rgb(25, 20, 10))
+local T = THEMES.Emerald
+local WHITE = rgb(245, 232, 236)
+
+local effects, busy, fit = true, true, 1
+local panel, panelScale, stroke, rose, roseScale, tabList, popup
+local panelPos, roseDragged = CENTER, false
+local spins, controls, tabs, logs = {}, {}, {}, {}
+local consoleBox
+
+local painted, gradients = {}, {}
+local function make(class, props, parent)
+    local o = Instance.new(class)
+    for k, v in pairs(props) do o[k] = v end
+    o.Parent = parent
+    return o
+end
+
+local function round(o, r)
+    make("UICorner", {CornerRadius = UDim.new(0, r or 4)}, o)
+end
+
+local function anim(o, time, goal, style, dir)
+    if not effects then
+        for k, v in pairs(goal) do o[k] = v end
+        return
+    end
+    local t = TweenService:Create(o, TweenInfo.new(time, style or Enum.EasingStyle.Quint, dir or Enum.EasingDirection.Out), goal)
+    t:Play()
+    return t
+end
+
+local function paint(o, prop, get)
+    painted[o] = painted[o] or {}
+    painted[o][prop] = get
+    o[prop] = get()
+end
+
+local function key(name)
+    return function() return T[name] end
+end
+
+local function glowColors()
+    return ColorSequence.new({
+        ColorSequenceKeypoint.new(0, T.accent),
+        ColorSequenceKeypoint.new(0.5, T.accent:Lerp(Color3.new(), 0.75)),
+        ColorSequenceKeypoint.new(1, T.accent),
+    })
+end
+
+local function applyTheme(name)
+    T = THEMES[name] or T
+    for o, props in pairs(painted) do
+        if not o.Parent then
+            painted[o] = nil
+        else
+            for prop, get in pairs(props) do anim(o, 0.4, {[prop] = get()}) end
+        end
+    end
+    for _, g in ipairs(gradients) do g.Color = glowColors() end
+end
+
+local function logUi(text)
+    table.insert(logs, os.date("[%H:%M:%S] ") .. text)
+    if #logs > 100 then table.remove(logs, 1) end
+    if consoleBox then consoleBox.Text = table.concat(logs, "\n") end
+end
+
+local function label(parent, text, props)
+    local l = make("TextLabel", {
+        BackgroundTransparency = 1, Font = Enum.Font.GothamMedium, TextSize = 14,
+        TextColor3 = WHITE, Text = text, TextXAlignment = Enum.TextXAlignment.Left,
+    }, parent)
+    for k, v in pairs(props) do l[k] = v end
+    return l
+end
+
+local function button(parent, text, size)
+    local b = make("TextButton", {
+        Size = size, BorderSizePixel = 0, AutoButtonColor = false,
+        Font = Enum.Font.GothamMedium, TextSize = 14, TextColor3 = WHITE, Text = text,
+    }, parent)
+    round(b)
+    paint(b, "BackgroundColor3", key("row"))
+    return b
+end
+
+local function list(parent, gap)
+    make("UIListLayout", {Padding = UDim.new(0, gap or 12), SortOrder = Enum.SortOrder.LayoutOrder}, parent)
+end
+
+local function scroller(parent, props)
+    local s = make("ScrollingFrame", {
+        BackgroundTransparency = 1, BorderSizePixel = 0, CanvasSize = UDim2.new(),
+        AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 3,
+        ScrollingDirection = Enum.ScrollingDirection.Y,
+    }, parent)
+    for k, v in pairs(props) do s[k] = v end
+    list(s)
+    make("UIPadding", {PaddingTop = UDim.new(0, 3), PaddingBottom = UDim.new(0, 8), PaddingLeft = UDim.new(0, 3)}, s)
+    return s
+end
+
+local function glow(target)
+    local g = make("UIGradient", {Color = glowColors()}, target)
+    table.insert(gradients, g)
+    local t = TweenService:Create(g, TweenInfo.new(3, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1), {Rotation = 360})
+    t:Play()
+    table.insert(spins, t)
+end
+
+local function setEffects(on)
+    effects = on
+    for _, t in ipairs(spins) do
+        if on then t:Play() else t:Pause() end
+    end
+end
+
+local function isPress(input)
+    return input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch
+end
+
+local function track(input, onMove, onEnd)
+    local mouse = input.UserInputType == Enum.UserInputType.MouseButton1
+    local moving, ending
+    moving = UserInputService.InputChanged:Connect(function(c)
+        if c == input or (mouse and c.UserInputType == Enum.UserInputType.MouseMovement) then onMove(c.Position) end
+    end)
+    ending = input.Changed:Connect(function()
+        if input.UserInputState == Enum.UserInputState.End then
+            moving:Disconnect()
+            ending:Disconnect()
+            if onEnd then onEnd() end
+        end
+    end)
+end
+
+local function draggable(handle, target, onMove)
+    handle.InputBegan:Connect(function(input)
+        if not isPress(input) then return end
+        if target == rose then roseDragged = false end
+        if busy then return end
+        local start, startPos = input.Position, target.Position
+        track(input, function(p)
+            local d = p - start
+            if d.Magnitude < 6 or busy then return end
+            target.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+            onMove(target.Position)
+        end)
+    end)
+end
+
+local gui = make("ScreenGui", {Name = "PlantsakenUI", ResetOnSpawn = false, ZIndexBehavior = Enum.ZIndexBehavior.Sibling}, PlayerGui)
+
+local camera = workspace.CurrentCamera
+local function getFit()
+    local v = camera.ViewportSize
+    return math.min(1, v.X * 0.9 / W, v.Y * 0.8 / H)
+end
+fit = getFit()
+
+local function tap(b, fn)
+    local start, scroll, last = nil, nil, 0
+    local page = b:FindFirstAncestorOfClass("ScrollingFrame")
+    local scale = make("UIScale", {}, b)
+    b.InputBegan:Connect(function(input)
+        if not isPress(input) then return end
+        start, scroll = input.Position, page and page.CanvasPosition
+        anim(scale, 0.1, {Scale = 0.96})
+    end)
+    local function release() anim(scale, 0.25, {Scale = 1}, Enum.EasingStyle.Back) end
+    b.InputEnded:Connect(release)
+    b.MouseLeave:Connect(release)
+    b.Activated:Connect(function(input)
+        if start and input and isPress(input) and (input.Position - start).Magnitude > 10 then return end
+        if page and scroll and (page.CanvasPosition - scroll).Magnitude > 4 then return end
+        if os.clock() - last < 0.25 then return end
+        last = os.clock()
+        fn()
+    end)
+end
+
+local function border(o)
+    local st = make("UIStroke", {Thickness = 1.5, Transparency = 0.45, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, o)
+    paint(st, "Color", key("accent"))
+end
+
+local function addSection(page, text)
+    local l = make("TextLabel", {
+        Size = UDim2.new(1, -16, 0, 30), BackgroundTransparency = 1,
+        Font = Enum.Font.GothamBold, TextSize = 13,
+        Text = "  " .. text, TextXAlignment = Enum.TextXAlignment.Left,
+    }, page)
+    paint(l, "TextColor3", key("accent"))
+    return l
+end
+
+local function closeUI()
+    if busy then return end
+    busy = true
+    if popup then popup:Destroy() popup = nil end
+    local q, i = Enum.EasingStyle.Quad, Enum.EasingDirection.In
+    anim(panelScale, 0.25, {Scale = 0.85 * fit}, q, i)
+    anim(stroke, 0.25, {Transparency = 1}, q, i)
+    local t = anim(panel, 0.25, {GroupTransparency = 1, Position = panelPos + UDim2.fromOffset(0, 30)}, q, i)
+    if t then t.Completed:Wait() end
+    panel.Visible = false
+    rose.Visible = true
+    rose.Rotation = effects and -90 or 0
+    anim(rose, 0.4, {Rotation = 0}, Enum.EasingStyle.Back)
+    local r = anim(roseScale, 0.4, {Scale = 1}, Enum.EasingStyle.Back)
+    if r then r.Completed:Wait() end
+    busy = false
+    logUi("Window closed")
+end
+
+local function openUI()
+    busy = true
+    if rose.Visible then
+        anim(rose, 0.2, {Rotation = 90})
+        local r = anim(roseScale, 0.2, {Scale = 0}, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+        if r then r.Completed:Wait() end
+        rose.Visible = false
+    end
+    panel.Visible = true
+    anim(panel, 0.35, {GroupTransparency = 0, Position = panelPos})
+    anim(stroke, 0.35, {Transparency = 0})
+    local t = anim(panelScale, 0.35, {Scale = fit}, Enum.EasingStyle.Back)
+    if t then t.Completed:Wait() end
+    busy = false
+    logUi("Window opened")
+end
+
+local function showTab(chosen)
+    for _, t in ipairs(tabs) do
+        t.on = t == chosen
+        t.page.Visible = t.on
+        anim(t.button, 0.25, {BackgroundColor3 = t.on and T.accent or T.row})
+        anim(t.mark, 0.3, {Size = UDim2.new(0, 4, t.on and 0.7 or 0, 0)}, Enum.EasingStyle.Back)
+    end
+    chosen.page.Position = UDim2.fromOffset(186, 54)
+    anim(chosen.page, 0.3, {Position = UDim2.fromOffset(150, 54)})
+    logUi("Tab: " .. chosen.name)
+end
+
+local function addTab(name)
+    local tab = {name = name, on = false, button = button(tabList, name, UDim2.new(1, -8, 0, 40))}
+    paint(tab.button, "BackgroundColor3", function() return tab.on and T.accent or T.row end)
+    tab.mark = make("Frame", {
+        AnchorPoint = Vector2.new(0, 0.5), Position = UDim2.new(0, 3, 0.5, 0),
+        Size = UDim2.fromOffset(4, 0), BorderSizePixel = 0, BackgroundColor3 = WHITE,
+    }, tab.button)
+    round(tab.mark, 2)
+    tab.page = scroller(panel, {Visible = false, Position = UDim2.fromOffset(150, 54), Size = UDim2.new(1, -156, 1, -60)})
+    table.insert(tabs, tab)
+    tap(tab.button, function() showTab(tab) end)
+    return tab.page
+end
+
+local function toCode(data)
+    local json = HttpService:JSONEncode(data)
+    return (json:gsub(".", function(c) return string.format("%02X", string.byte(c)) end))
+end
+
+local function fromCode(code)
+    code = code:gsub("%s", "")
+    if #code == 0 or #code % 2 ~= 0 or code:find("%X") then return nil end
+    local json = code:gsub("%x%x", function(h) return string.char(tonumber(h, 16)) end)
+    local ok, data = pcall(HttpService.JSONDecode, HttpService, json)
+    if ok and type(data) == "table" then return data end
+    return nil
+end
+
+local function addToggle(page, id, text, callback)
+    local row = button(page, "", UDim2.new(1, -16, 0, 50))
+    border(row)
+    label(row, text, {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -70, 1, 0)})
+    local slot = make("Frame", {
+        AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.new(1, -10, 0.5, 0),
+        Size = UDim2.fromOffset(44, 22), BorderSizePixel = 0,
+    }, row)
+    round(slot)
+    local knob = make("Frame", {Position = UDim2.fromOffset(3, 3), Size = UDim2.fromOffset(16, 16), BorderSizePixel = 0, BackgroundColor3 = WHITE}, slot)
+    round(knob, 2)
+    local on = false
+    paint(slot, "BackgroundColor3", function() return on and T.accent or T.deep end)
+    local function set(v)
+        if type(v) ~= "boolean" or v == on then return end
+        on = v
+        callback(on)
+        anim(knob, 0.2, {Position = UDim2.fromOffset(on and 25 or 3, 3)})
+        anim(slot, 0.2, {BackgroundColor3 = on and T.accent or T.deep})
+        logUi(text .. ": " .. (on and "on" or "off"))
+    end
+    tap(row, function() set(not on) end)
+    controls[id] = {get = function() return on end, set = set}
+end
+
+local function addSlider(page, id, text, min, max, default, callback)
+    local row = make("Frame", {Size = UDim2.new(1, -16, 0, 72), BorderSizePixel = 0}, page)
+    round(row)
+    paint(row, "BackgroundColor3", key("row"))
+    border(row)
+    local title = label(row, text .. ": " .. default, {Position = UDim2.fromOffset(12, 6), Size = UDim2.new(1, -24, 0, 22)})
+    local bar = make("Frame", {Position = UDim2.fromOffset(22, 46), Size = UDim2.new(1, -44, 0, 6), BorderSizePixel = 0}, row)
+    round(bar, 3)
+    paint(bar, "BackgroundColor3", key("deep"))
+    local a0 = (default - min) / (max - min)
+    local fill = make("Frame", {Size = UDim2.fromScale(a0, 1), BorderSizePixel = 0}, bar)
+    round(fill, 3)
+    paint(fill, "BackgroundColor3", key("accent"))
+    local grab = make("TextButton", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(a0, 0.5), Size = UDim2.fromOffset(38, 38), BackgroundTransparency = 1, Text = ""}, bar)
+    local dot = make("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = CENTER, Size = UDim2.fromOffset(22, 22), BackgroundColor3 = WHITE, BorderSizePixel = 0}, grab)
+    round(dot, 11)
+    local ring = make("UIStroke", {Thickness = 3}, dot)
+    paint(ring, "Color", key("accent"))
+    local value = default
+
+    local function set(v)
+        if type(v) ~= "number" then return end
+        value = math.clamp(math.floor(v + 0.5), min, max)
+        local a = (value - min) / (max - min)
+        anim(fill, 0.08, {Size = UDim2.fromScale(a, 1)})
+        anim(grab, 0.08, {Position = UDim2.fromScale(a, 0.5)})
+        title.Text = text .. ": " .. value
+        callback(value)
+    end
+
+    local held = false
+    grab.InputBegan:Connect(function(input)
+        if held or not isPress(input) then return end
+        held = true
+        page.ScrollingEnabled = false
+        anim(dot, 0.2, {Size = UDim2.fromOffset(30, 30)}, Enum.EasingStyle.Back)
+        anim(dot.UICorner, 0.2, {CornerRadius = UDim.new(0, 15)})
+        local startX, startValue = input.Position.X, value
+        track(input, function(p)
+            set(startValue + (p.X - startX) / bar.AbsoluteSize.X * (max - min))
+        end, function()
+            held = false
+            page.ScrollingEnabled = true
+            anim(dot, 0.2, {Size = UDim2.fromOffset(22, 22)})
+            anim(dot.UICorner, 0.2, {CornerRadius = UDim.new(0, 11)})
+            logUi(text .. ": " .. value)
+        end)
+    end)
+    controls[id] = {get = function() return value end, set = set}
+end
+
+local function addSelector(page, id, text, options, multi, callback)
+    local row = button(page, "", UDim2.new(1, -16, 0, 50))
+    border(row)
+    local caption = label(row, "", {Position = UDim2.fromOffset(12, 0), Size = UDim2.new(1, -24, 1, 0), TextTruncate = Enum.TextTruncate.AtEnd})
+    local selected = {}
+    local function get()
+        local result = {}
+        for _, o in ipairs(options) do
+            if selected[o] then table.insert(result, o) end
+        end
+        return result
+    end
+    local function changed()
+        local count = #get()
+        caption.Text = text .. ": " .. (id == "theme" and (get()[1] or "Emerald") or count .. " selected")
+        callback(get())
+        logUi(text .. ": " .. (count > 0 and table.concat(get(), ", ") or "None"))
+    end
+    local function set(v)
+        if type(v) ~= "table" then return end
+        table.clear(selected)
+        for _, o in ipairs(options) do
+            if table.find(v, o) then
+                selected[o] = true
+                if not multi then break end
+            end
+        end
+        changed()
+    end
+    caption.Text = text .. ": 0 selected"
+
+    tap(row, function()
+        if popup then return end
+        popup = make("TextButton", {
+            Size = UDim2.fromScale(1, 1), ZIndex = 10, Text = "", AutoButtonColor = false,
+            BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1,
+        }, panel)
+        anim(popup, 0.2, {BackgroundTransparency = 0.35})
+        local box = make("Frame", {AnchorPoint = Vector2.new(0.5, 0.5), Position = CENTER, Size = UDim2.fromOffset(330, 280), Active = true}, popup)
+        paint(box, "BackgroundColor3", key("deep"))
+        round(box)
+        paint(make("UIStroke", {Thickness = 2}, box), "Color", key("accent"))
+        local scale = make("UIScale", {Scale = 0.7}, box)
+        anim(scale, 0.25, {Scale = 1}, Enum.EasingStyle.Back)
+        label(box, text, {Position = UDim2.fromOffset(12, 6), Size = UDim2.new(1, -50, 0, 30), Font = Enum.Font.GothamBold})
+        local x = button(box, "×", UDim2.fromOffset(28, 28))
+        x.Position = UDim2.new(1, -36, 0, 7)
+        x.TextSize = 22
+        local function shut()
+            if popup then popup:Destroy() popup = nil end
+        end
+        x.Activated:Connect(shut)
+        local items = scroller(box, {Position = UDim2.fromOffset(10, 42), Size = UDim2.new(1, -20, 1, multi and -90 or -50)})
+        for _, o in ipairs(options) do
+            local b = button(items, o, UDim2.new(1, -8, 0, 34))
+            paint(b, "BackgroundColor3", function() return selected[o] and T.accent or T.row end)
+            tap(b, function()
+                if multi then
+                    selected[o] = (not selected[o]) or nil
+                    anim(b, 0.15, {BackgroundColor3 = selected[o] and T.accent or T.row})
+                    changed()
+                else
+                    set({o})
+                    shut()
+                end
+            end)
+        end
+        if multi then
+            local done = button(box, "Done", UDim2.new(1, -20, 0, 34))
+            done.Position = UDim2.new(0, 10, 1, -42)
+            done.Activated:Connect(shut)
+        end
+    end)
+    controls[id] = {get = get, set = set}
+end
+
+local espPage, autoBlockPage, survivalPage, aimbotPage, killerPage, backstabPage, configPage, consolePage
+
+local steps = {
+    {"window", function()
+        panel = make("CanvasGroup", {AnchorPoint = Vector2.new(0.5, 0.5), Position = CENTER, Size = UDim2.fromOffset(W, H), BorderSizePixel = 0, Visible = false, GroupTransparency = 1}, gui)
+        round(panel)
+        paint(panel, "BackgroundColor3", key("bg"))
+        stroke = make("UIStroke", {Color = Color3.new(1, 1, 1), Thickness = 3, Transparency = 1}, panel)
+        glow(stroke)
+        panelScale = make("UIScale", {Scale = 0.85 * fit}, panel)
+        local bar = make("Frame", {Size = UDim2.new(1, 0, 0, 44), BorderSizePixel = 0}, panel)
+        paint(bar, "BackgroundColor3", key("deep"))
+        label(bar, "🌱 Plantsaken", {Position = UDim2.fromOffset(16, 0), Size = UDim2.new(1, -70, 1, 0), Font = Enum.Font.GothamBold, TextSize = 18})
+        local close = button(bar, "×", UDim2.fromOffset(30, 30))
+        close.Position = UDim2.new(1, -38, 0, 7)
+        close.TextSize = 24
+        close.Activated:Connect(closeUI)
+        close.MouseEnter:Connect(function() anim(close, 0.15, {BackgroundColor3 = T.accent}) end)
+        close.MouseLeave:Connect(function() anim(close, 0.15, {BackgroundColor3 = T.row}) end)
+        local accent = make("Frame", {Position = UDim2.fromOffset(0, 44), Size = UDim2.new(1, 0, 0, 2), BorderSizePixel = 0, BackgroundColor3 = Color3.new(1, 1, 1)}, panel)
+        glow(accent)
+        draggable(bar, panel, function(p) panelPos = p end)
+    end},
+    {"open button", function()
+        rose = make("TextButton", {AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 60, 0.5, 0), Size = UDim2.fromOffset(84, 48), BackgroundColor3 = Color3.new(0, 0, 0), AutoButtonColor = false, Text = "🌱", TextSize = 30, Visible = false}, gui)
+        round(rose)
+        glow(make("UIStroke", {Color = Color3.new(1, 1, 1), Thickness = 3, ApplyStrokeMode = Enum.ApplyStrokeMode.Border}, rose))
+        roseScale = make("UIScale", {Scale = 0}, rose)
+        draggable(rose, rose, function() roseDragged = true end)
+        rose.MouseEnter:Connect(function() anim(roseScale, 0.15, {Scale = 1.12}) end)
+        rose.MouseLeave:Connect(function() if not busy then anim(roseScale, 0.15, {Scale = 1}) end end)
+        rose.Activated:Connect(function()
+            if not roseDragged and not busy then openUI() end
+        end)
+    end},
+    {"tabs", function()
+        tabList = scroller(panel, {Position = UDim2.fromOffset(8, 54), Size = UDim2.new(0, 134, 1, -60)})
+        espPage       = addTab("👁")
+        autoBlockPage = addTab("🛡")
+        survivalPage  = addTab("👤")
+        aimbotPage    = addTab("🔫")
+        killerPage    = addTab("🪓")
+        backstabPage  = addTab("🗡")
+        configPage    = addTab("🔧")
+        consolePage   = addTab("⚙️")
+    end},
+    {"esp controls", function()
+        addSection(espPage, "Player ESP")
+        addToggle(espPage, "EspKiller", "Killer ESP", function(v) ESP_CFG.EspKiller = v end)
+        addToggle(espPage, "EspSurv",   "Survivor ESP", function(v) ESP_CFG.EspSurv = v end)
+        addSection(espPage, "Object ESP")
+        addToggle(espPage, "EspGen",    "Generator ESP", function(v)
+            ESP_CFG.EspGen = v
+            if v then pcall(ESP_UpdateGens) end
+        end)
+        addToggle(espPage, "EspItem",   "Item ESP", function(v) ESP_CFG.EspItem = v end)
+        addToggle(espPage, "EspGear",   "Gear ESP", function(v)
+            ESP_CFG.EspGear = v
+            if v then
+                task.spawn(function()
+                    for _, inst in ipairs(workspace:GetDescendants()) do
+                        if inst:IsA("ProximityPrompt") then pcall(ESP_RegisterGear, inst) end
+                    end
+                end)
+            end
+        end)
+        addSection(espPage, "ESP Style")
+        addToggle(espPage, "OutlineOnly", "Outline Only", function(v) ESP_CFG.OutlineOnly = v end)
+        addToggle(espPage, "NoOutline",   "Fill Only (No Outline)", function(v) ESP_CFG.NoOutline = v end)
+        addSection(espPage, "Actions")
+        addToggle(espPage, "ClearESP", "Clear All ESP (click to clear)", function(v)
+            if v then
+                for m in pairs(ESP_Cache) do ESP_Drop(m) end
+                ESP_Cache = {}; ESP_GearCache = {}
+            end
+        end)
+    end},
+    {"auto block controls", function()
+        addSection(autoBlockPage, "Auto Block")
+        addToggle(autoBlockPage, "AutoBlock", "Auto Block", setAutoBlock)
+        addSelector(autoBlockPage, "BlockMode", "Block Ability", { "Guest 1337", "007n7" }, false, function(c)
+            if #c > 0 then _G.BlockMode = c[1] end
+        end)
+        addSection(autoBlockPage, "Hitbox Visual")
+        addToggle(autoBlockPage, "ShowHitboxVisual", "Show Hitbox Visual", function(v) Settings.ShowHitboxVisual = v end)
+        addSlider(autoBlockPage, "HitboxLength", "Hitbox Length", 6, 20, 9, function(v) Settings.HitboxLength = v end)
+        addSlider(autoBlockPage, "HitboxWidth",  "Hitbox Width",  4, 20, 6, function(v) Settings.HitboxWidth  = v end)
+        addSlider(autoBlockPage, "HitboxHeight", "Hitbox Height", 4, 20, 7, function(v) Settings.HitboxHeight = v end)
+        addSlider(autoBlockPage, "HitboxTransparency",  "Hitbox Transparency",  0, 1, 0.45, function(v) Settings.HitboxTransparency  = v end)
+        addSlider(autoBlockPage, "OutlineTransparency", "Outline Transparency", 0, 1, 0.4,  function(v) Settings.OutlineTransparency = v end)
+    end},
+    {"survival controls", function()
+        addSection(survivalPage, "Veeronica")
+        addToggle(survivalPage, "VeerAutoTrick", "Auto Trick (Veeronica)", function(v)
+            if v then VeerATStart() else VeerATStop() end
+        end)
+        addSection(survivalPage, "Shedletsky")
+        addToggle(survivalPage, "ShadAutoSlash", "Auto Slash (Shedletsky)", function(v)
+            ShadAutoSlash.Enabled = v; ShadAutoSlash_FUNC()
+        end)
+        addSlider(survivalPage, "ShadSlashDelay", "Slash Delay", 0.05, 1, 0.1, function(v)
+            ShadAutoSlash.Delay = v
+            if ShadAutoSlash.Enabled then ShadAutoSlash_FUNC() end
+        end)
+        addSlider(survivalPage, "ShadSlashDist", "Slash Distance", 3, 30, 10, function(v) ShadAutoSlash.Distance = v end)
+        addSection(survivalPage, "HDT")
+        addToggle(survivalPage, "HDTEnabled", "HDT Enabled", function(v)
+            HDT.enabled = v
+            if v then HDT_StartWatcher() else HDT_StopWatcher() end
+        end)
+        addSlider(survivalPage, "HDTSpeed",    "HDT Speed",    20, 100, 40, function(v) HDT.speed = v end)
+        addSlider(survivalPage, "HDTDelay",    "HDT Delay",     0, 0.5, 0.05, function(v) HDT.delay = v end)
+        addSlider(survivalPage, "HDTDuration", "HDT Duration", 0.2, 2, 0.6, function(v) HDT.duration = v end)
+    end},
+    {"aimbot controls", function()
+        addSection(aimbotPage, "Godsaken Punch")
+        addToggle(aimbotPage, "AutoPunch", "Auto Punch", function(v) CONFIG.AutoPunch = v end)
+        addSlider(aimbotPage, "PunchSmooth", "Punch Tracking Smoothness", 1, 100, 80, function(v) CONFIG.AutoPunchAccuracy = v end)
+        addToggle(aimbotPage, "PunchAimbot", "Enable Punch Aimbot", function(v) CONFIG.PunchAimbot = v end)
+        addSlider(aimbotPage, "Prediction",   "Prediction",   0, 1, 0.3, function(v) CONFIG.Prediction = v end)
+        addSlider(aimbotPage, "AimbotRange",  "Aimbot Range", 10, 200, 100, function(v) CONFIG.AimbotRange = v end)
+        addSlider(aimbotPage, "DepthOffset",  "Depth Offset", -5, 5, 0, function(v) CONFIG.DepthOffset = v end)
+        addSection(aimbotPage, "GH Aimbot")
+        addToggle(aimbotPage, "GHAimbotEnabled", "Enable GH Aimbot", function(v)
+            Settings.GlobalAimbotEnabled = v
+            if v then GH_Aimbot_Start() else GH_Aimbot_Stop() end
+        end)
+        addSelector(aimbotPage, "GHAimbotChars", "Aimbot Characters",
+            { "Guest1337", "Shedlekey", "TwoTime", "Chance", "Pizza", "JaneDoe" }, true,
+            function(chosen)
+                GH_Aimbot.Selected = chosen
+                GH_Aimbot_ApplySelection()
+            end)
+        addSelector(aimbotPage, "GHAimbotMode", "Aimbot Mode",
+            { "Character Lock", "Char + Cam Lock" }, false,
+            function(c) if #c > 0 then Settings.GlobalAimbotMode = c[1]; GH_Aimbot.GlobalMode = c[1] end end)
+        addSlider(aimbotPage, "GHAimbotChanceDelay", "Chance Delay", 0, 2, 0.3, function(v) Settings.AimbotGH_Chance_Delay = v end)
+        addToggle(aimbotPage, "GHAimbotChanceFreeze", "Chance Freeze Char", function(v) Settings.AimbotGH_Chance_FreezeChar = v end)
+        addSection(aimbotPage, "Silent Aim Dusekkar")
+        addToggle(aimbotPage, "SilentAimDusekkar", "Silent Aim Dusekkar", function(v)
+            _SilentAimDusekkarEnabled = v
+            if v then pcall(EnsureDusekkarHook) end
+        end)
+        addSelector(aimbotPage, "DusekkarTarget", "Dusekkar Target",
+            { "Killer", "Survivor" }, false,
+            function(c) if #c > 0 then Settings.DusekkarTargetMode = c[1] end end)
+        addSlider(aimbotPage, "DusekkarPredict", "Dusekkar Predict", 0, 5, 0.5, function(v) Settings.DusekkarPredict = v end)
+        addSection(aimbotPage, "Chance Aim")
+        addSelector(aimbotPage, "AimMethod", "Aim Method",
+            { "HumanoidRoot Lock", "HumanoidRoot Lock + Camera Lock" }, false,
+            function(c) if #c > 0 then CONFIG.Shoot_Aim_helper_method = c[1] end end)
+        addToggle(aimbotPage, "ShootAimHelper", "Shoot Aim Helper", function(v) CONFIG.Shoot_Aim_helper = v; SetupShootAimHelper() end)
+        addSlider(aimbotPage, "AimLockTime", "Lock Aim (seconds)", 1, 2, 1.6, function(v) CONFIG.Shoot_Aim_helper_look_loock = v end)
+        addToggle(aimbotPage, "Shoot360Spin", "Shoot 360 Spin", function(v) CONFIG.Shoot_360_Spin = v end)
+        addToggle(aimbotPage, "AutoCoinFlip", "Auto Coin Flip", function(v) CONFIG.AutoCoinFlip = v; SetupAutoCoinFlip() end)
+    end},
+    {"killer controls", function()
+        addSection(killerPage, "Void Rush (Noli)")
+        addToggle(killerPage, "VoidRushControl", "Void Rush Control", setVoidRushControl)
+        addSlider(killerPage, "NoliTurnMult", "Noli Turn Mult", 100, 5000, 1000, function(v)
+            CONFIG.NoliTurnMult = v; if CONFIG.VoidRushControl then ApplyVoidRushControl() end
+        end)
+        addSlider(killerPage, "NoliTurnSpeed", "Noli Turn Speed", 1000, 50000, 10000, function(v)
+            CONFIG.NoliTurnSpeed = v; if CONFIG.VoidRushControl then ApplyVoidRushControl() end
+        end)
+    end},
+    {"backstab controls", function()
+        addSection(backstabPage, "Backstab")
+        addToggle(backstabPage, "BsEnabled",  "Enable Auto Backstab", function(v) bsEnabled = v end)
+        addToggle(backstabPage, "BsDashstab", "Enable Dashstab",     function(v) bsDashstabEnabled = v end)
+        addSection(backstabPage, "Auto Studs")
+        addToggle(backstabPage, "BsAutoStuds", "Auto Studs",          function(v) bsAutoStuds = v end)
+        addToggle(backstabPage, "BsDetectPing", "Detect Ping",        function(v) bsDetectPing = v end)
+        addToggle(backstabPage, "BsMoreDirect", "More Direct",        function(v) bsMoreDirect = v end)
+        addToggle(backstabPage, "BsDistCheck",  "Distance Check",     function(v) bsDistCheck = v end)
+        addSection(backstabPage, "Settings")
+        addSlider(backstabPage, "BsDistStuds",  "Distance Check Studs", 1, 20, 7, function(v) bsDistCheckStuds = v end)
+        addSlider(backstabPage, "BsStartDelay", "Start Delay", 0, 1, 0.05, function(v) bsStartDelay = v end)
+        addSlider(backstabPage, "BsDuration",   "Duration", 0.05, 1, 0.2, function(v) bsDuration = v end)
+        addSlider(backstabPage, "BsBehindStuds", "Behind Studs", 1, 10, 4, function(v) bsBehindStuds = v end)
+        addSlider(backstabPage, "BsAutoStand", "Auto Stand Studs", 1, 10, 5.5, function(v) bsAutoStandStuds = v end)
+        addSlider(backstabPage, "BsAutoRun",   "Auto Run Studs",   1, 10, 3.4, function(v) bsAutoRunStuds = v end)
+    end},
+    {"config controls", function()
+        addSection(configPage, "Appearance")
+        addSelector(configPage, "theme", "Theme", {"Rose", "Ocean", "Emerald", "Violet", "Gold"}, false, function(c)
+            if c[1] then applyTheme(c[1]) end
+        end)
+        controls.theme.set({"Emerald"})
+        addToggle(configPage, "noEffects", "Disable effects and animations", function(on) setEffects(not on) end)
+        addSection(configPage, "Debug")
+        addToggle(configPage, "DebugLog", "Debug Log", function(v) CONFIG.DEBUG = v end)
+        addSection(configPage, "Config")
+        local save = button(configPage, "Save config (make code)", UDim2.new(1, -16, 0, 40))
+        local code = make("TextBox", {Size = UDim2.new(1, -16, 0, 90), BorderSizePixel = 0, Font = Enum.Font.Code, TextSize = 13, TextColor3 = WHITE, TextWrapped = true, MultiLine = true, ClearTextOnFocus = false, Text = "", PlaceholderText = "Your code goes here"}, configPage)
+        paint(code, "BackgroundColor3", key("deep"))
+        local loadBtn = button(configPage, "Load config", UDim2.new(1, -16, 0, 40))
+        tap(save, function()
+            local data = {}
+            for id, c in pairs(controls) do data[id] = c.get() end
+            code.Text = toCode(data)
+            code:CaptureFocus()
+            code.SelectionStart = 1
+            code.CursorPosition = #code.Text + 1
+            logUi("Config saved. Copy the code to keep it")
+        end)
+        tap(loadBtn, function()
+            local data = fromCode(code.Text)
+            if not data then
+                logUi("Load failed: that code is not valid")
+                loadBtn.Text = "Invalid code"
+            else
+                for id, v in pairs(data) do
+                    if controls[id] then controls[id].set(v) end
+                end
+                logUi("Config loaded")
+                loadBtn.Text = "Loaded!"
+            end
+            task.wait(1.5)
+            loadBtn.Text = "Load config"
+        end)
+        camera:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+            fit = getFit()
+            if panel.Visible and not busy then panelScale.Scale = fit end
+        end)
+    end},
+    {"console controls", function()
+        local row = make("Frame", {Size = UDim2.new(1, -16, 0, 36), BackgroundTransparency = 1}, consolePage)
+        local clear = button(row, "Clear", UDim2.new(0.5, -3, 1, 0))
+        local copy = button(row, "Copy", UDim2.new(0.5, -3, 1, 0))
+        copy.Position = UDim2.new(0.5, 3, 0, 0)
+        consoleBox = make("TextBox", {Size = UDim2.new(1, -16, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, BorderSizePixel = 0, Font = Enum.Font.Code, TextSize = 13, TextColor3 = WHITE, TextWrapped = true, MultiLine = true, ClearTextOnFocus = false, TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, Text = table.concat(logs, "\n")}, consolePage)
+        paint(consoleBox, "BackgroundColor3", key("deep"))
+        tap(clear, function()
+            table.clear(logs)
+            consoleBox.Text = ""
+        end)
+        tap(copy, function()
+            consoleBox:CaptureFocus()
+            consoleBox.SelectionStart = 1
+            consoleBox.CursorPosition = #consoleBox.Text + 1
+        end)
+        consoleBox.FocusLost:Connect(function() consoleBox.Text = table.concat(logs, "\n") end)
+    end},
+}
+
+-- Loading screen
+local loader = make("CanvasGroup", {AnchorPoint = Vector2.new(0.5, 0.5), Position = CENTER, Size = UDim2.fromOffset(320, 200), BackgroundColor3 = T.deep, GroupTransparency = 1}, gui)
+round(loader, 6)
+local loaderScale = make("UIScale", {Scale = 0.7 * fit}, loader)
+
+local function centered(parent, text, y, size)
+    return label(parent, text, {Position = UDim2.fromOffset(0, y), Size = UDim2.new(1, 0, 0, size + 14), TextSize = size, Font = Enum.Font.GothamBold, TextXAlignment = Enum.TextXAlignment.Center})
+end
+
+local flower = centered(loader, "🌱", 40, 60)
+local name = centered(loader, "Plantsaken", 125, 28)
+
+anim(loader, 0.5, {GroupTransparency = 0})
+anim(loaderScale, 0.5, {Scale = fit}, Enum.EasingStyle.Back)
+task.wait(1.4)
+
+anim(flower, 0.5, {Position = UDim2.fromOffset(0, 12)}, Enum.EasingStyle.Back)
+anim(name, 0.4, {Position = UDim2.fromOffset(0, -40), TextTransparency = 1}, Enum.EasingStyle.Quint, Enum.EasingDirection.In)
+task.wait(0.4)
+
+local status = centered(loader, "Loading features", 220, 18)
+local back = make("Frame", {Position = UDim2.fromOffset(30, 250), Size = UDim2.new(1, -60, 0, 10), BackgroundColor3 = T.row, BorderSizePixel = 0}, loader)
+round(back)
+local fill = make("Frame", {Size = UDim2.fromScale(0, 1), BackgroundColor3 = T.accent, BorderSizePixel = 0}, back)
+round(fill)
+anim(status, 0.4, {Position = UDim2.fromOffset(0, 100)})
+anim(back, 0.5, {Position = UDim2.fromOffset(30, 145)})
+task.wait(0.5)
+
+local failed = 0
+for i, step in ipairs(steps) do
+    status.Text = "Loading " .. step[1] .. "..."
+    local ok, err = pcall(step[2])
+    if ok then
+        logUi("Loaded " .. step[1])
+    else
+        failed += 1
+        logUi("Failed to load " .. step[1] .. ": " .. tostring(err))
+        warn(err)
+    end
+    anim(fill, 0.2, {Size = UDim2.fromScale(i / #steps, 1)})
+    task.wait(0.25)
+end
+
+status.Text = failed == 0 and "Ready!" or "Loaded with errors (see output)"
+task.wait(0.6)
+anim(loaderScale, 0.3, {Scale = 1.15 * fit})
+anim(loader, 0.3, {GroupTransparency = 1})
+task.wait(0.3)
+loader:Destroy()
+
+showTab(tabs[1])
+openUI()
+
+log("PLANTSAKEN 1.2.5 loaded (optimized)")
+print("[Plantsaken] loaded OK")
